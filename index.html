@@ -1,0 +1,888 @@
+<title>Investitionscontrolling Wiederholung</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, sachlich
+   IDEA ein Kalkulationsblatt mit Lernpfad: Stationen wie auf einem Arbeitsbogen
+   PICTURE der Lernpfad als Stationenlinie, in den Lektionen die Schemata des Stoffs
+   COLOUR weiß, Smaragd #00a86b führend, Rosa #ffd6e0 für Rückmeldungen, Schwarz
+   TYPE Schibsted Grotesk 800 + Schibsted Grotesk
+   LAYOUT Laptop: Pfadspalte links, Lektion rechts; Telefon: Kopfzeile, Lektion, Navigation unten */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0b0f0d,#e9f3ee);--mute:light-dark(#4d5a54,#a9bab1);--em:light-dark(#00a86b,#2fd394);--emd:light-dark(#007a4e,#7be8bc);--emf:light-dark(#e3f6ee,#0b2a1d);--pk:light-dark(#ffd6e0,#4a2430);--pkd:light-dark(#9b1d3e,#ffb3c6);--line:light-dark(#d7e2dc,#1f3b2e);--card:light-dark(#f6faf8,#0a1f16)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--em);z-index:30}
+.pad{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--em);color:#fff}
+.toprow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-block:10px}
+.brand{font-weight:800;font-size:17px;line-height:1.2;flex:1 1 260px}
+.brand small{display:block;font-weight:500;font-size:13px;opacity:.92}
+.score{font-size:14px;white-space:nowrap}
+.btn{font:inherit;font-size:15px;border:2px solid currentColor;background:transparent;color:inherit;border-radius:8px;padding:8px 14px;cursor:pointer;min-height:44px}
+.btn:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
+.btn:focus-visible,.opt:focus-visible,.navitem:focus-visible,input:focus-visible{outline:3px solid var(--pkd);outline-offset:2px}
+.btn.solid{background:var(--em);border-color:var(--em);color:#fff}
+.btn.solid:hover{background:var(--emd);border-color:var(--emd)}
+.top .btn{border-color:#fff;color:#fff}
+.bar{height:6px;background:color-mix(in srgb,#fff 35%,transparent)}
+.bar i{display:block;height:100%;background:#0b0f0d;width:0;transition:width .3s}
+.wrap{display:grid;grid-template-columns:300px minmax(0,1fr);gap:0;max-width:1320px;margin:0 auto}
+nav.path{border-right:1px solid var(--line);padding:22px 18px 40px 0;position:sticky;top:64px;align-self:start;max-height:calc(100svh - 64px);overflow:auto}
+.navgroup{font-size:13px;font-weight:700;color:var(--mute);margin:16px 0 6px 34px}
+.navitem{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;width:100%;text-align:left;font:inherit;font-size:15px;line-height:1.3;background:none;border:0;color:var(--ink);padding:7px 6px;border-radius:8px;cursor:pointer;position:relative}
+.navitem:hover{background:var(--emf)}
+.navitem .dot{width:20px;height:20px;border-radius:50%;border:3px solid var(--em);background:var(--bg);margin-top:1px;position:relative;z-index:1}
+.navitem.done .dot{background:var(--em)}
+.navitem.cur{background:var(--emf);font-weight:700}
+.navitem.cur .dot{box-shadow:0 0 0 4px var(--pk)}
+.navitem:not(:last-child)::after{content:"";position:absolute;left:15px;top:26px;bottom:-9px;width:3px;background:var(--em);opacity:.35}
+main{padding-block:26px 60px;min-height:70vh}
+.mob{display:none}
+h1{hyphens:auto;overflow-wrap:break-word;font-size:clamp(28px,4.2vw,46px);line-height:1.08;letter-spacing:-.02em;margin:4px 0 14px;font-weight:800}
+h2{font-size:24px;line-height:1.2;margin:34px 0 10px;font-weight:800;letter-spacing:-.01em}
+h3{font-size:18px;margin:22px 0 6px}
+p,li{max-width:72ch}
+.lead{font-size:18px;color:var(--mute);max-width:66ch}
+.tag{display:inline-block;font-size:13px;font-weight:700;background:var(--pk);color:var(--pkd);padding:3px 10px;border-radius:99px}
+.src{font-size:13px;color:var(--mute)}
+.formula{background:var(--emf);border-left:5px solid var(--em);padding:12px 16px;margin:14px 0;font-weight:500;max-width:72ch;overflow-wrap:anywhere}
+.scroll{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{font-weight:700;background:var(--card)}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.sum td{font-weight:700;border-top:2px solid var(--ink)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:14px 0}
+.box{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--card)}
+.box h4{margin:0 0 6px;font-size:16px}
+.box p{margin:0}
+.chain{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:18px 0}
+.st{background:var(--em);color:#fff;border-radius:10px;padding:12px 10px;position:relative}
+.st b{display:block;font-size:16px}
+.st span{font-size:13px;line-height:1.35;display:block;margin-top:4px}
+.st:nth-child(5){background:var(--emd)}
+.mx{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;margin:16px 0;max-width:640px;font-size:15px}
+.mx div{padding:10px;border-radius:8px}
+.mx .h{font-weight:700;color:var(--mute);background:none}
+.mx .c{background:var(--emf);border:1px solid var(--line)}
+.mx .c.pk{background:var(--pk);color:var(--pkd)}
+.stage{border:2px solid var(--em);border-radius:10px;padding:12px 14px;margin:10px 0}
+.stage h4{margin:0 0 8px}
+.stage ul{margin:0;padding-left:20px}
+.tree ul{list-style:none;padding-left:22px;margin:4px 0;border-left:3px solid var(--em)}
+.tree>ul{border-left:0;padding-left:0}
+.tree li{margin:4px 0;padding-left:8px;position:relative}
+.tree li::before{content:"";position:absolute;left:-22px;top:.8em;width:18px;border-top:3px solid var(--em)}
+.tree>ul>li::before{display:none}
+.tree b{background:var(--emf);padding:1px 8px;border-radius:6px}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:14px 0;max-width:640px;text-align:center}
+.tl div{border-top:5px solid var(--em);padding-top:6px;font-size:15px}
+.tl div small{display:block;color:var(--mute);font-size:13px}
+.fig{margin:14px 0;max-width:640px}
+.fig svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute)}
+.legend i{display:inline-block;width:22px;height:0;border-top:4px solid var(--em);vertical-align:middle;margin-right:6px}
+.legend i.d{border-top:3px dashed var(--pkd)}
+details.term{border:1px solid var(--line);border-radius:8px;margin:6px 0;background:var(--bg);max-width:72ch}
+details.term summary{cursor:pointer;padding:10px 14px;font-weight:700;list-style:none}
+details.term summary::before{content:"+";display:inline-block;width:20px;color:var(--em);font-weight:800}
+details.term[open] summary::before{content:"−"}
+details.term div{padding:0 14px 12px 34px}
+.q{border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0;max-width:780px}
+.q .qt{font-weight:700;margin:0 0 10px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:15px;line-height:1.4;padding:11px 14px;margin:7px 0;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer;min-height:44px}
+.opt:hover:not([disabled]){border-color:var(--em)}
+.opt.ok{border-color:var(--em);background:var(--emf)}
+.opt.no{border-color:var(--pkd);background:var(--pk);color:var(--pkd)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:10px;padding:10px 14px;border-radius:8px;font-size:15px}
+.fb.ok{background:var(--emf)}
+.fb.no{background:var(--pk);color:var(--pkd)}
+.calc{border:2px solid var(--em);border-radius:12px;margin:20px 0;max-width:820px;overflow:hidden}
+.calc .hd{background:var(--em);color:#fff;padding:10px 16px;font-weight:700}
+.calc .bd{padding:14px 16px}
+.fld{display:grid;grid-template-columns:minmax(0,1fr) 170px 28px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+.fld label{font-size:15px}
+.fld input{font:inherit;font-size:16px;padding:8px 10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;text-align:right}
+.fld input.ok{border-color:var(--em)}
+.fld input.no{border-color:var(--pkd)}
+.mark{font-weight:800;font-size:18px}
+.mark.ok{color:var(--em)}
+.mark.no{color:var(--pkd)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.steps{background:var(--card);border-radius:8px;padding:10px 16px;margin-top:12px}
+.steps ol{padding-left:20px;margin:6px 0}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:40px;padding-top:18px;border-top:1px solid var(--line);flex-wrap:wrap}
+.sched{list-style:none;padding:0;margin:14px 0;max-width:820px}
+.sched li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line);max-width:none}
+.sched time{font-weight:800;font-size:17px;color:var(--emd);white-space:nowrap}
+.sched b{display:block}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+.route{background:var(--emf);border-radius:14px;padding:18px}
+.route ol{list-style:none;margin:0;padding:0;counter-reset:r}
+.route li{counter-increment:r;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center;padding:4px 0;font-size:15px;line-height:1.3;position:relative}
+.route li::before{content:counter(r);width:30px;height:30px;border-radius:50%;background:var(--em);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center;position:relative;z-index:1}
+.route li:not(:last-child)::after{content:"";position:absolute;left:14px;top:30px;height:calc(100% - 22px);width:3px;background:var(--em)}
+.route li.g::before{background:var(--pkd)}
+.result{font-size:clamp(40px,7vw,72px);font-weight:800;line-height:1;color:var(--em)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px;margin:16px 0}
+.fc{min-height:150px;border:2px solid var(--em);border-radius:12px;padding:14px;background:var(--bg);color:var(--ink);font:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:center}
+.fc b{font-size:18px}
+.fc.open{background:var(--emf)}
+.fc small{color:var(--mute);font-size:13px;margin-top:8px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.filters .btn{font-size:14px;padding:6px 12px;min-height:40px;border-color:var(--line)}
+.filters .btn.on{background:var(--em);color:#fff;border-color:var(--em)}
+footer{border-top:4px solid var(--em);padding-block:16px;font-size:14px;color:var(--mute);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+dialog{border:0;border-radius:12px;padding:20px;max-width:420px;background:var(--bg);color:var(--ink)}
+.confirm{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:50;padding:16px}
+.confirm>div{background:var(--bg);color:var(--ink);border-radius:12px;padding:20px;max-width:420px}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}nav.path{display:none}.mob{display:block;margin-bottom:12px}.mob select{font:inherit;font-size:16px;width:100%;padding:10px;border:2px solid var(--em);border-radius:8px;background:var(--bg);color:var(--ink)}.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.chain{grid-template-columns:minmax(0,1fr)}.fld{grid-template-columns:minmax(0,1fr) 130px 22px}.sched li{grid-template-columns:minmax(0,1fr);gap:2px}table{font-size:13px}th,td{padding:6px 5px}.tl{font-size:13px}.score{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+
+<header class="top">
+  <div class="toprow pad">
+    <div class="brand">Investitionscontrolling · Wiederholung Wochenende 1<small>Lerntool für den Remote-Freitag</small></div>
+    <div class="score" id="score">0 / 0 Fragen · 0 / 0 Rechnungen</div>
+    <button class="btn" id="resetBtn" type="button">Zurücksetzen</button>
+  </div>
+  <div class="bar"><i id="barFill"></i></div>
+</header>
+
+<div class="wrap">
+  <nav class="path" id="nav" aria-label="Lernpfad"></nav>
+  <main class="pad" id="main" lang="de">
+    <h1>Investitionscontrolling</h1>
+    <p class="lead">Das Lerntool wird geladen.</p>
+  </main>
+</div>
+
+<footer class="pad">
+  <span>Diplomlehrgang Controlling · Modul Investitionscontrolling · Paul Slamanig</span>
+  <span>Der Fortschritt wird nur in diesem Browser gespeichert.</span>
+</footer>
+
+<script>
+{
+const P = []; // pages
+
+/* ---------- Hilfsfunktionen ---------- */
+const fmt = (x, d = 2) => x.toLocaleString('de-AT', {minimumFractionDigits: d, maximumFractionDigits: d});
+const T = (term, def) => `<details class="term"><summary>${term}</summary><div>${def}</div></details>`;
+
+/* ---------- Seite: Start ---------- */
+P.push({id: 'start', group: 'Einstieg', title: 'Ablauf des Abends', kind: 'start'});
+
+/* ---------- Lektion 1 ---------- */
+P.push({id: 'l1', group: 'Grundlagen', title: 'Investition und Investitionscontrolling', html: `
+<span class="tag">Lektion 1 · Skriptum 1.1</span>
+<h1>Investition und Investitionscontrolling als Prozess</h1>
+<p class="lead">Eine Investition liegt vor, wenn sich der betriebliche Leistungsprozess quantitativ oder qualitativ verändert. Zweck ist die Steigerung der Produktivität, damit die Ertragskraft langfristig steigt oder zumindest gesichert bleibt. Auch die Gründung eines Betriebes ist in diesem Sinn eine Investition.</p>
+<h2>Investitionsarten</h2>
+<div class="grid2">
+ <div class="box"><h4>Gründungsinvestition</h4><p>Erstausstattung eines neuen Betriebes, etwa Gebäude, Maschinen und Erstbestand an Vorräten.</p></div>
+ <div class="box"><h4>Ersatzinvestition</h4><p>Eine verbrauchte Anlage wird durch eine gleichartige ersetzt. Die Kapazität bleibt gleich.</p></div>
+ <div class="box"><h4>Rationalisierungsinvestition</h4><p>Ziel ist die Senkung der Kosten, etwa durch Automatisierung eines Arbeitsschrittes.</p></div>
+ <div class="box"><h4>Erweiterungsinvestition</h4><p>Die Kapazität wird vergrößert, etwa durch eine zusätzliche Fertigungslinie.</p></div>
+ <div class="box"><h4>Umstellungsinvestition</h4><p>Das Leistungsprogramm ändert sich, etwa beim Wechsel auf ein neues Produkt.</p></div>
+</div>
+<h2>Kapitalbedarf ist eine Zeitpunktgröße</h2>
+<p>Der Kapitalbedarf ergibt sich zu jedem Zeitpunkt aus der Differenz zwischen kapitalbindenden Ausgaben (z. B. Werkstoffe, Personal, Anlagen) und kapitalfreisetzenden Einnahmen (vor allem Umsätze). Er verändert sich daher laufend. Wer nur einen Jahreswert betrachtet, übersieht Spitzen, die finanziert werden müssen.</p>
+<h2>Der Investitionscontrolling-Prozess</h2>
+<p>Die Rechenverfahren sind ein Teil des Investitionscontrollings. Das Controlling begleitet eine Investition über ihren gesamten Lebenszyklus:</p>
+<div class="chain">
+ <div class="st"><b>Anregung</b><span>Investitionsidee, Bedarfsmeldung, Investitionsantrag</span></div>
+ <div class="st"><b>Bewertung</b><span>Rechenverfahren, qualitative Kriterien, Risiken</span></div>
+ <div class="st"><b>Entscheidung</b><span>Gremium, Genehmigungsgrenzen, Investitionsbudget</span></div>
+ <div class="st"><b>Realisierung</b><span>Projektcontrolling: Kosten, Termine, Leistung</span></div>
+ <div class="st"><b>Nachkontrolle</b><span>Soll-Ist-Vergleich, Post-Completion-Audit</span></div>
+</div>
+<p>Im Buchteil (Müller/David 2019) wird ergänzt: Das Investitionscontrolling legt die inhaltlichen und formellen Kriterien des Beantragungsprozesses fest, also Zeitpunkt der Beantragung, Ablauf des Verfahrens und die Zuordnung von Antragsvolumina zu Gremien. Zwischen Antragsteller und Genehmigungsinstanz bestehen oft Informationsasymmetrien. Antragsteller können sie nutzen, um ein Projekt günstiger darzustellen, als es ist. Die Entscheidung selbst bleibt eine Managementaufgabe. Das Controlling hinterfragt ihre Rationalität.</p>
+${T('Investitionsantrag', 'Standardisiertes Formular, mit dem eine Abteilung eine Investition beantragt. Es enthält Beschreibung, Begründung, Kapitalbedarf, Wirtschaftlichkeitsrechnung, Risiken und Alternativen. Alltagsbeispiel: ein Förderantrag, der nach festem Schema auszufüllen ist.')}
+${T('Genehmigungsgrenzen', 'Wertgrenzen, ab denen eine höhere Instanz zustimmen muss, z. B. bis 50.000 € Bereichsleitung, darüber Geschäftsführung, ab 500.000 € Aufsichtsrat.')}
+${T('Post-Completion-Audit', 'Nachträgliche Überprüfung einer abgeschlossenen Investition: Wurden die geplanten Kosten, Erlöse und Termine erreicht? Die Erkenntnisse verbessern künftige Anträge und Planungen.')}
+<div id="quiz"></div>`,
+quiz: [
+ {q: 'Ein Unternehmen ersetzt eine 15 Jahre alte Verpackungsmaschine durch ein gleichwertiges neues Modell mit derselben Kapazität. Um welche Investitionsart handelt es sich?', o: ['Erweiterungsinvestition', 'Ersatzinvestition', 'Umstellungsinvestition', 'Gründungsinvestition'], a: 1, w: 'Die Kapazität bleibt gleich, eine verbrauchte Anlage wird durch eine gleichartige ersetzt.'},
+ {q: 'Warum wird der Kapitalbedarf als Zeitpunktgröße bezeichnet?', o: ['Weil er nur zum Gründungszeitpunkt anfällt', 'Weil er sich aus der Differenz kapitalbindender Ausgaben und kapitalfreisetzender Einnahmen zu jedem Zeitpunkt ergibt und sich laufend ändert', 'Weil er immer zum Bilanzstichtag gemessen wird', 'Weil er der Summe aller Anschaffungskosten entspricht'], a: 1, w: 'Ausgaben und Einnahmen fallen zeitlich versetzt an. Der Kapitalbedarf schwankt daher im Zeitablauf.'},
+ {q: 'Welche Phase des Investitionscontrolling-Prozesses dient vor allem dem Lernen für künftige Investitionen?', o: ['Anregung', 'Bewertung', 'Realisierung', 'Nachkontrolle'], a: 3, w: 'In der Nachkontrolle werden Plan- und Istwerte verglichen. Abweichungen zeigen, wo Annahmen in Anträgen zu optimistisch waren.'},
+ {q: 'Laut Buchteil ist die Entscheidung über einen Investitionsantrag …', o: ['eine originäre Aufgabe des Controllings', 'eine Managementaufgabe, deren Rationalität das Controlling hinterfragt', 'Sache der Antragsteller', 'ausschließlich Aufgabe der Eigentümer'], a: 1, w: 'Das Controlling entscheidet nicht selbst. Es unterstützt und prüft den Entscheidungsprozess.'}
+]});
+
+/* ---------- Lektion 2: Gruppe 1 ---------- */
+P.push({id: 'l2', group: 'Buchteil Müller/David', title: 'Rationalität und Aufgaben des Controllings', html: `
+<span class="tag">Lektion 2 · Gruppe 1 · Müller/David 2019, S. 78–94 und 119</span>
+<h1>Rationalität von Entscheidungen und Aufgaben des Controllings</h1>
+<p class="lead">Nach der Konzeption von Weber hat das Controlling die Rationalität der Unternehmensführung sicherzustellen. Rationalität wird dabei als Zweckrationalität verstanden: Die gewählten Mittel sollen den angestrebten Zweck möglichst wahrscheinlich erreichen.</p>
+<h2>Rationalitätsengpässe: Können, Wollen, Dürfen</h2>
+<p>Rationales Handeln wird in der Praxis durch interne und externe Engpässe erschwert. Weber unterscheidet zwei Kategorien von Defiziten: <b>Könnensdefizite</b> (fehlende fachliche Qualifikation oder verzerrte Wahrnehmung von Problem und Situation) und <b>Wollensdefizite</b> (mangelnde Motivation, eigene Ziele des Managers). Daraus ergeben sich drei Arten von Controller-Aufgaben (Abb. 2.6):</p>
+<div class="mx" role="table" aria-label="Controller-Aufgaben nach Manager-Eigenschaften">
+ <div class="h"></div><div class="h">Wollen adäquat</div><div class="h">Wollensdefizit</div>
+ <div class="h">Können adäquat</div><div class="c"><b>Entlastung</b><br>Manager delegiert aus Effizienzgründen, Controller als Dienstleister</div><div class="c pk" style="grid-row:span 2"><b>Begrenzung</b><br>Manager-Nutzen weicht vom Unternehmensnutzen ab, Controller begrenzt Handlungen</div>
+ <div class="h">Könnensdefizit</div><div class="c"><b>Ergänzung</b><br>Controller als kritische, kognitive Instanz prüft Ideen, Annahmen, Modelle</div>
+</div>
+<p>In der Realität sind diese Fälle selten scharf trennbar. Zusätzlich nennt der Buchteil <b>Dürfensdefizite</b>: Dem Manager fehlt die formale Kompetenz, etwa bei Investitionsanträgen über seiner Genehmigungsgrenze. Das ist kein klassisches Rationalitätsdefizit, weil es nicht auf seinen Fähigkeiten beruht.</p>
+<h2>Subjektive und objektive Rationalität</h2>
+<p>Ziel des Investitionscontrollings ist die <b>Sicherstellung der Rationalität investitionsbezogener Führungsentscheidungen und -handlungen</b>. Zwei Einschränkungen gelten: Verschiedene rationale Regeln können bei identischer Ausgangslage zu unterschiedlichen Ergebnissen führen. Und in manchen Situationen existiert keine Lösung, die alle Anforderungen an rationale Entscheidungen erfüllt (Arrow-Theorem). Jede Entscheidung enthält also ein Maß an Subjektivität. Das Investitionscontrolling kann deshalb vor allem den <b>Prozess</b> prüfen, der zur Entscheidung führt (prozedurale Rationalität).</p>
+<h2>Elemente der Rationalitätssicherung in der Planung</h2>
+<div class="grid2">
+ <div class="box"><h4>Rationalitätsobjekt</h4><p>Die Führungsprozesse im Lebenszyklus der Investition, einschließlich der Wirkungen auf spätere Entscheidungen.</p></div>
+ <div class="box"><h4>Rationalitätssubjekt</h4><p>Wer beantragt, berät und entscheidet: Abteilungen, Gremien, Controlling-Vertreter mit Teilnahme-, Mitsprache-, Stimm- oder Vetorecht.</p></div>
+ <div class="box"><h4>Rationalitätsmaßstab</h4><p>Soll-Rationalität nach dem aktuellen Stand des Fachwissens; sie ist zeit- und problemabhängig.</p></div>
+ <div class="box"><h4>Rationalitätsgrad</h4><p>Wie weit die Forderung erfüllt sein muss, ist fallweise festzulegen.</p></div>
+</div>
+<h2>Aufgaben des Investitionscontrollings (Abb. 2.17)</h2>
+<div class="grid2">
+ <div class="box"><h4>Modelltheoretischer Bereich</h4><p>Prüfung der Entscheidungsprozesse, Identifikation und Reduktion von Abgrenzungs-, Wirkungs-, Bewertungs-, Zielsetzungs- und Lösungsdefekten, Bereitstellung geeigneter Verfahren, Prüfung von Modelleinsatz und Interpretation der Ergebnisse.</p></div>
+ <div class="box"><h4>Organisatorisch-koordinativer Bereich</h4><p>Abstimmung der Projekte mit Strategie und anderen Bereichen, Richtlinien für Beantragung, Genehmigungsprozesse, Gremienzusammensetzung, Anreizsysteme für wahrheitsgemäße Berichte, Budgets, Abbruchkriterien.</p></div>
+ <div class="box"><h4>Informationsversorgung</h4><p>Beschaffung und Bereitstellung von Informationen, Vorgaben für Anträge, Planungs- und Kontrollrechnungen, Berichtssysteme, Abweichungsanalysen, Hinweise auf Investitions- und Liquidationsmöglichkeiten.</p></div>
+</div>
+${T('Zweckrationalität', 'Eine Handlung ist zweckrational, wenn die gewählten Mittel geeignet sind, den angestrebten Zweck zu erreichen. Beispiel: Wer Kosten senken will, wählt die Maschine mit den geringeren Stückkosten und nicht die mit dem eindrucksvolleren Design.')}
+${T('Prozedurale Rationalität', 'Beurteilt wird der Weg zur Entscheidung: Wurden Alternativen gesucht, Informationen sachgerecht verarbeitet, geeignete Verfahren richtig angewandt? Das Ergebnis selbst lässt sich wegen der Unsicherheit oft erst später beurteilen.')}
+${T('Informationsasymmetrie', 'Eine Seite weiß mehr als die andere. Der Antragsteller kennt sein Projekt besser als das Genehmigungsgremium und kann Zahlen beschönigen.')}
+<div id="quiz"></div>`,
+quiz: [
+ {q: 'Ein motivierter Bereichsleiter rechnet eine Investition mit einem ungeeigneten Verfahren. Welche Controller-Aufgabe liegt vor?', o: ['Entlastung', 'Ergänzung', 'Begrenzung', 'Keine, da Motivation vorhanden ist'], a: 1, w: 'Motivation ist vorhanden, es fehlt an Methodenwissen (Könnensdefizit). Der Controller ergänzt als kritische, kognitive Instanz.'},
+ {q: 'Ein Manager treibt ein Prestigeprojekt voran, das seinem Ansehen nützt, dem Unternehmen aber kaum. Welche Aufgabe hat das Controlling?', o: ['Entlastung', 'Ergänzung', 'Begrenzung', 'Informationsversorgung ohne Bewertung'], a: 2, w: 'Manager-Nutzen und Unternehmensnutzen weichen ab (Wollensdefizit). Das Controlling begrenzt die Handlungen.'},
+ {q: 'Warum prüft das Investitionscontrolling laut Buchteil vor allem die prozedurale Rationalität?', o: ['Weil Ergebnisse nie messbar sind', 'Weil jede rationale Entscheidung Subjektivität enthält und manchmal keine Lösung alle Rationalitätsanforderungen erfüllt', 'Weil das Gesetz es verlangt', 'Weil Prozesse billiger zu prüfen sind'], a: 1, w: 'Unterschiedliche rationale Regeln können zu verschiedenen Ergebnissen führen. Prüfbar bleibt, ob der Weg zur Entscheidung sachgerecht war.'},
+ {q: 'Ein Abteilungsleiter darf eine Investition über 200.000 € nicht selbst genehmigen. Wie ordnet der Buchteil das ein?', o: ['Als Könnensdefizit', 'Als Wollensdefizit', 'Als Dürfensdefizit, das kein klassisches Rationalitätsdefizit ist', 'Als Lösungsdefekt'], a: 2, w: 'Es fehlt die formale Kompetenz. Der Controller tritt als ergänzender Partner auf.'}
+]});
+
+/* ---------- Lektion 3: Gruppe 2 ---------- */
+P.push({id: 'l3', group: 'Buchteil Müller/David', title: 'Schwachstellen und Rationalitätssicherung', html: `
+<span class="tag">Lektion 3 · Gruppe 2 · Müller/David 2019, S. 95–102</span>
+<h1>Schwachstellen im Investitionsbereich und idealtypische Rationalitätssicherung</h1>
+<p class="lead">Für Investitionsprozesse wurden typische Schwachstellen festgestellt. Sie lassen sich als Rationalitätsengpässe deuten. Aufgabe des Investitionscontrollings ist es, zu prüfen, ob solche Engpässe im Unternehmen bestehen, und Maßnahmen zu ihrer Beseitigung anzustoßen.</p>
+<h2>Acht typische Schwachstellen (Abb. 2.11)</h2>
+<div class="grid2">
+ <div class="box"><p>Mangelndes Organisationskonzept</p></div>
+ <div class="box"><p>Fehlen geschlossener Wirkungskreise (Planung ohne Kontrolle)</p></div>
+ <div class="box"><p>„Verwässerung“ des Bewilligungsverfahrens</p></div>
+ <div class="box"><p>Überwachung im Investitionsbereich</p></div>
+ <div class="box"><p>Mangelnde Koordinierung der Investitionsplanung mit anderen Bereichen</p></div>
+ <div class="box"><p>Fehlende Alternativen</p></div>
+ <div class="box"><p>Über- oder Unterbewertung steuerlicher Gesichtspunkte</p></div>
+ <div class="box"><p>Fehlende oder ungeeignete Investitionsrechnung</p></div>
+</div>
+<p>Bei international tätigen Unternehmen kommen unterschiedliche Rechnungssysteme, abweichende Definitionen und Bewertungsverfahren sowie die kulturelle Prägung der Akteure hinzu.</p>
+<h2>Strukturdefekte von Investitionsproblemen</h2>
+<div class="scroll"><table>
+<tr><th>Defekt</th><th>Bedeutung</th><th>Ansatz des Controllings</th></tr>
+<tr><td><b>Abgrenzung</b></td><td>Investitionen sind finanziell und physisch verflochten; ein Objekt muss künstlich abgegrenzt werden. Dazu zählt auch das Fehlen von Alternativen.</td><td>Abgrenzung unterstützen, ausreichend qualifizierte Alternativen erarbeiten</td></tr>
+<tr><td><b>Wirkung</b></td><td>Unklar, ob die Mittel das Ergebnis bewirken, typisch bei Forschung und Entwicklung</td><td>Defekte erkennen und soweit möglich reduzieren</td></tr>
+<tr><td><b>Bewertung</b></td><td>Viele Effekte sind schwer quantifizierbar</td><td>Geeignete Verfahren auswählen</td></tr>
+<tr><td><b>Zielsetzung</b></td><td>Mehrere Ziele, fehlende Konkretisierung von Inhalt, Ausmaß und Zeitbezug</td><td>Instrumentalziele aus Fundamentalzielen (Strategie) ableiten, Zielhierarchien vorgeben</td></tr>
+<tr><td><b>Lösung</b></td><td>Totalmodelle finden kein Gesamtoptimum, verletzte Modellprämissen liefern unsinnige Ergebnisse</td><td>Modellwahl und Prämissen prüfen</td></tr>
+</table></div>
+<p>Eine Entscheidung ist nur so gut wie die beste gefundene Alternative. Die Alternativengenerierung ist daher eine zentrale Aufgabe. Konflikte im Suchprozess (Nichtakzeptierbarkeit, Nichtvergleichbarkeit, Unsicherheit) sollen bewusst wahrgenommen und genutzt werden, weil produktive Konflikte oft zu neuen Lösungen führen. Zeit und Suchkosten sind dabei zu begrenzen.</p>
+<h2>Idealtypische Rationalitätssicherung eines Willensbildungsmodells (Abb. 2.13)</h2>
+<p>Das Modell prüft ein Bewertungsmodell in drei Stufen. Wird ein Rationalitätsdefizit erkannt, folgt eine Intervention, und die Prüfung beginnt erneut.</p>
+<div class="stage"><h4>1. Vor der Anwendung: Inputrationalität</h4><ul><li>Modelleignung: Ist das Modell für das Problem grundsätzlich adäquat? Sind seine Anwendungsprämissen gegeben?</li><li>Könnensdefizite vermeiden: Sind Modell und Prämissen den Akteuren hinreichend bekannt?</li><li>Wollensdefizite vermeiden: Sind Modell und Prämissen vor Opportunismus der Akteure geschützt?</li></ul></div>
+<div class="stage"><h4>2. In der Anwendung: Prozessrationalität</h4><ul><li>Ist ausreichendes Wissen (Basiswissen und Informationen) generierbar?</li><li>Werden Wissen und Informationen richtig im Modell verarbeitet?</li><li>Entspricht der Anwendungsprozess dem Soll-Ablauf?</li></ul></div>
+<div class="stage"><h4>3. Prüfung der Ergebnisse: Outputrationalität</h4><ul><li>Entspricht das Ergebnis methodisch den Soll-Anforderungen (z. B. Genauigkeit)?</li><li>Entspricht es inhaltlich den Soll-Anforderungen (z. B. Überschreiten einer Hurdle Rate)?</li><li>Hält es Plausibilitätschecks stand?</li></ul></div>
+${T('Fundamental- und Instrumentalziel', 'Das Fundamentalziel ist das eigentliche Oberziel, etwa die Unternehmensstrategie. Instrumentalziele sind operationale Unterziele, die zu seiner Erreichung beitragen, etwa „Durchlaufzeit um 20 % senken“.')}
+${T('Hurdle Rate', 'Mindestrendite, die eine Investition erreichen muss, um genehmigt zu werden. Beispiel: Projekte unter 9 % interner Verzinsung werden nicht weiter verfolgt.')}
+<div id="quiz"></div>`,
+quiz: [
+ {q: 'Welche der folgenden Angaben gehört NICHT zu den acht Schwachstellen nach Abb. 2.11?', o: ['Fehlende Alternativen', '„Verwässerung“ des Bewilligungsverfahrens', 'Zu hohe Eigenkapitalquote', 'Fehlende oder ungeeignete Investitionsrechnung'], a: 2, w: 'Die Eigenkapitalquote ist eine Finanzierungsgröße und keine der genannten Schwachstellen.'},
+ {q: 'Die Wirkung einer neuen Marketingplattform auf den Umsatz lässt sich kaum in Euro beziffern. Welcher Strukturdefekt liegt vor?', o: ['Abgrenzungsdefekt', 'Bewertungsdefekt', 'Lösungsdefekt', 'Zielsetzungsdefekt'], a: 1, w: 'Effekte sind schwer quantitativ abbildbar. Das Controlling wählt ein geeignetes Verfahren, etwa eine Nutzwertanalyse.'},
+ {q: 'In welcher Stufe von Abb. 2.13 wird geprüft, ob die Akteure das Modell und seine Prämissen kennen?', o: ['Inputrationalität', 'Prozessrationalität', 'Outputrationalität', 'In keiner Stufe'], a: 0, w: 'Vor der Anwendung wird geprüft, ob Könnensdefizite bestehen. Das gehört zur Inputrationalität.'},
+ {q: 'Wie lässt sich ein Zielsetzungsdefekt laut Buchteil verringern?', o: ['Durch mehr Rechengenauigkeit', 'Durch Ableitung operationaler Instrumentalziele aus den Fundamentalzielen', 'Durch Verzicht auf Ziele', 'Durch Abgrenzung des Investitionsobjekts'], a: 1, w: 'Zielhierarchien machen Alternativen vergleichbar. Die Unternehmensstrategie dient als Fundamentalziel.'}
+]});
+
+/* ---------- Lektion 4: Gruppe 3a ---------- */
+P.push({id: 'l4', group: 'Buchteil Müller/David', title: 'Law of requisite variety (Ashby)', html: `
+<span class="tag">Lektion 4 · Gruppe 3 · Müller/David 2019, S. 101–106</span>
+<h1>Umgang mit Komplexität: das Gesetz der erforderlichen Varietät</h1>
+<p class="lead">William Ross Ashby untersuchte, wie ein Regelungssystem gestaltet sein muss, damit ein zu regelndes System nach einer Störung wieder in seinen Zielzustand zurückkehrt oder einen Toleranzbereich nicht verlässt.</p>
+<h2>Drei Elemente</h2>
+<div class="grid2">
+ <div class="box"><h4>Störungen (V<sub>S</sub>)</h4><p>Einflüsse aus der Umwelt, z. B. Preisänderungen, neue Technologien, Nachfrageschwankungen</p></div>
+ <div class="box"><h4>Regelungssystem (V<sub>R</sub>)</h4><p>Die verfügbaren Reaktionen, im Unternehmen etwa das Investitionscontrolling</p></div>
+ <div class="box"><h4>Zentralsystem (V<sub>Z</sub>)</h4><p>Das zu regelnde System mit seinen Ergebniszuständen, etwa das Gesamtunternehmen</p></div>
+</div>
+<p>Varietät bezeichnet die Vielfalt eines Systems: die Zahl seiner Elemente und der Zustände, die jedes Element annehmen kann. Es gilt:</p>
+<div class="formula"><b>V<sub>Z</sub> ≥ V<sub>S</sub> / V<sub>R</sub></b> &nbsp;bzw. logarithmisch&nbsp; <b>H(Z) ≥ H(S) − H(R)</b></div>
+<p>Bei gegebener Störungsvarietät lässt sich die Varietät der Ergebnisse nur senken, wenn die Varietät des Regelungssystems steigt. Ashby fasst das im <b>Law of requisite variety</b> zusammen: Nur Varietät kann Varietät kompensieren. Rechenbeispiel: Treten 12 unterschiedliche Störungen auf und stehen nur 4 Reaktionen zur Verfügung, bleiben mindestens 12 / 4 = 3 unterschiedliche Ergebniszustände. Soll das Ergebnis stabil bleiben (V<sub>Z</sub> = 1), braucht das Regelungssystem 12 Reaktionsmöglichkeiten.</p>
+<h2>Drei grundlegende Handlungsalternativen</h2>
+<div class="grid2">
+ <div class="box"><h4>Zustand des Zentralsystems anpassen</h4><p>Das Ergebnis weicht ab, etwa durch sinkenden Gewinn. Genau das sollte die Regelung verhindern.</p></div>
+ <div class="box"><h4>Varietät der Störeinflüsse reduzieren</h4><p>Etwa durch langfristige Lieferverträge oder Standardisierung</p></div>
+ <div class="box"><h4>Varietät des Regelungssystems erhöhen</h4><p>Mehr Reaktionsmöglichkeiten schaffen, etwa Szenarien, Flexibilität, Notfallpläne</p></div>
+</div>
+<h2>Maximieren, minimieren oder ausbalancieren?</h2>
+<p><b>Maximierung:</b> Aus Ashby wird oft abgeleitet, steigende Umweltkomplexität verlange steigende Unternehmenskomplexität. Diese Argumentation stützt sich auf Luhmanns unscharfen Komplexitätsbegriff und verlässt die ursprüngliche Aussage Ashbys. <b>Minimierung:</b> Reduktion interner Komplexität bei Produkten, Strukturen und Prozessen, etwa durch Plattformbauweise. Für Entscheidungsprobleme dient die <b>Dekomposition</b>:</p>
+<ul><li><b>Vertikal:</b> Aufspaltung entlang einer Hierarchie, oft verbunden mit zeitlicher Zerlegung in strategische und operative Planung.</li><li><b>Horizontal:</b> inhaltliche Aufspaltung auf derselben Zeitachse, etwa in Produktions- und Absatzfragen.</li></ul>
+<p>Risiko der Dekomposition sind „zerschnittene“ Interdependenzen: Optimale Teillösungen ergeben nicht unbedingt eine optimale Gesamtlösung. <b>Ausbalancieren</b> meint eine situative, zufriedenstellende Gestaltung zwischen beiden Polen und ist für Entscheidungsprobleme kaum umsetzbar.</p>
+${T('Varietät', 'Anzahl der möglichen Zustände eines Systems. Ein Würfel hat die Varietät 6, eine Münze die Varietät 2.')}
+${T('Dekomposition', 'Zerlegung eines komplexen Problems in Teilprobleme. Beispiel: Die Entscheidung über ein neues Werk wird in Standortwahl, Kapazitätsplanung und Finanzierung zerlegt.')}
+<div id="quiz"></div>`,
+quiz: [
+ {q: 'Ein Unternehmen ist 20 möglichen Störungen ausgesetzt und verfügt über 5 Reaktionsmöglichkeiten. Wie viele Ergebniszustände bleiben laut Ashby mindestens?', o: ['1', '4', '15', '25'], a: 1, w: 'V_Z ≥ V_S / V_R = 20 / 5 = 4.'},
+ {q: 'Was besagt das Law of requisite variety?', o: ['Komplexität ist stets zu minimieren', 'Nur Varietät kann Varietät kompensieren', 'Störungen lassen sich immer vollständig beseitigen', 'Das Zentralsystem passt sich selbst an'], a: 1, w: 'Das Regelungssystem muss in seiner Vielfalt den Störungen entsprechen, damit das Zentralsystem seinen Zielzustand hält.'},
+ {q: 'Welche Gefahr birgt die Dekomposition eines Entscheidungsproblems?', o: ['Zu hohe Rechenzeit', 'Zerschnittene Interdependenzen: optimale Teillösungen ergeben nicht unbedingt das Gesamtoptimum', 'Verlust der Datenbasis', 'Keine'], a: 1, w: 'Durch die Zerlegung gehen inhaltliche Verbindungen zwischen den Entscheidungsfeldern verloren.'}
+]});
+
+/* ---------- Lektion 5: Gruppe 3b ---------- */
+P.push({id: 'l5', group: 'Buchteil Müller/David', title: 'Unsicherheit und Arten des Unwissens', html: `
+<span class="tag">Lektion 5 · Gruppe 3 · Müller/David 2019, S. 106–110</span>
+<h1>Reaktionsformen bei Unsicherheit und Arten des Unwissens</h1>
+<p class="lead">Investitionen wirken über viele Jahre. Wer entscheidet, kennt die künftigen Umweltzustände nicht sicher. Dem Entscheidungsträger stehen im Wesentlichen drei Reaktionsformen offen (Abb. 2.14).</p>
+<div class="tree"><ul><li><b>Reaktionsformen bei Unsicherheit</b>
+ <ul>
+  <li><b>Ignoranz</b>: Unsicherheit wird bewusst oder unbewusst ausgeblendet</li>
+  <li><b>Reduktion</b>: Verbesserung der Wissensbasis, z. B. Prognoseverfahren, Früherkennung</li>
+  <li><b>Akzeptanz</b>: Erhaltung oder Schaffung von Flexibilität
+   <ul><li>Risikosenkung</li><li>Chancennutzung</li></ul></li>
+ </ul></li></ul></div>
+<p><b>Ignoranz</b> ist in der Praxis häufig. Ob sie vertretbar ist, hängt von Dringlichkeit, Irreversibilität, Komplexität und gebundenen Ressourcen ab. Grundvoraussetzung für einen sachgerechten Umgang ist, dass Unsicherheit überhaupt wahrgenommen wird. <b>Reduktion</b> setzt bei der Wissensbasis an. Informationssammlung kann die Unsicherheit aber auch erhöhen, wenn Informationen widersprüchlich sind, und sie kostet Zeit und Geld. <b>Akzeptanz</b> bedeutet etwa: irreversible Entscheidungen aufschieben, zunächst nur gut umkehrbare Schritte setzen, die Investition flexibel gestalten oder aus Eintrittswahrscheinlichkeiten und Risikoprofil eine Strategie ableiten.</p>
+<h2>Wissen: individuell, kollektiv, explizit, implizit</h2>
+<p>Individuelles Wissen lässt sich durch Abgleich mit dem kollektiven Wissen verbessern. Explizites Wissen liegt artikuliert und archivierbar vor, implizites Wissen ist an Personen und Erfahrung gebunden. Nach Nonaka/Takeuchi entsteht neues Wissen durch Sozialisation, Externalisierung, Kombination und Internalisierung (SECI-Konzept).</p>
+<h2>Arten des Unwissens (Abb. 2.15)</h2>
+<div class="tree"><ul><li><b>Arten des Unwissens</b>
+ <ul>
+  <li><b>Reduzierbar</b>
+   <ul><li>Individuelles Unwissen: durch Lernen abbaubar</li><li>Kollektives Unwissen: durch wissenschaftlichen Fortschritt abbaubar</li></ul></li>
+  <li><b>Nicht reduzierbar</b>
+   <ul><li>Phänomenologisch (Struktur des Problems): Chaos, Neuheit</li><li>Epistemologisch (Struktur des Wissens): hermeneutisch, logisch, axiomatisch</li></ul></li>
+ </ul></li></ul></div>
+<p>Ex ante ist oft nicht erkennbar, welches Unwissen sich reduzieren lässt. Besonders bedeutsam ist das phänomenologische Unwissen bei komplexen, dynamischen Systemen: Kleine Änderungen von Randbedingungen verändern das Systemverhalten und erzeugen Neues, das sich nicht prognostizieren lässt.</p>
+${T('Hermeneutisches Unwissen', 'Unschärfe, die aus ungenauen Begriffen und Definitionen entsteht. Beispiel: Wenn „Marktanteil“ in zwei Abteilungen unterschiedlich definiert ist, sind auch die Ergebnisse unscharf.')}
+${T('Axiomatisches Unwissen', 'Wissenschaft beruht auf Grundannahmen (Axiomen), die weder verifiziert noch falsifiziert werden können.')}
+${T('Flexibilität', 'Fähigkeit, eine Entscheidung später anzupassen. Beispiel: Eine Halle wird so geplant, dass eine zweite Ausbaustufe möglich ist, die erst bei steigender Nachfrage gebaut wird.')}
+<div id="quiz"></div>`,
+quiz: [
+ {q: 'Ein Unternehmen verschiebt den Bau eines Werkes um ein Jahr, bis die Marktentwicklung absehbar ist. Welche Reaktionsform liegt vor?', o: ['Ignoranz', 'Reduktion durch Verbesserung der Wissensbasis', 'Akzeptanz mit Erhaltung von Flexibilität', 'Keine der genannten'], a: 2, w: 'Der Aufschub einer irreversiblen Entscheidung zählt zur Akzeptanz der Unsicherheit. Streng genommen wird die Unsicherheit dabei nicht reduziert.'},
+ {q: 'Eine neue Mitarbeiterin kennt die Branchenstandards noch nicht. Welche Art von Unwissen liegt vor?', o: ['Kollektives Unwissen', 'Individuelles Unwissen', 'Phänomenologisches Unwissen', 'Axiomatisches Unwissen'], a: 1, w: 'Das Wissen existiert kollektiv, sie kann es durch Lernen erwerben. Das Unwissen ist reduzierbar.'},
+ {q: 'Chaotisches Verhalten komplexer Systeme gehört zu welcher Art des Unwissens?', o: ['Reduzierbares individuelles Unwissen', 'Nicht reduzierbares phänomenologisches Unwissen', 'Hermeneutisches Unwissen', 'Kollektives Unwissen'], a: 1, w: 'Phänomenologisches Unwissen folgt aus der Struktur des Problems: Systementwicklungen lassen sich nicht beliebig genau prognostizieren.'},
+ {q: 'Warum kann zusätzliche Informationssammlung die Unsicherheit auch erhöhen?', o: ['Weil Informationen immer falsch sind', 'Weil uneindeutige Informationen neue Fragen aufwerfen', 'Weil Informationen nichts kosten', 'Das ist nicht möglich'], a: 1, w: 'Die Wirkung hängt von der Qualität der Informationen ab. Zusätzlich sind Aufwand und Nutzen abzuwägen.'}
+]});
+
+/* ---------- Lektion 6: Gruppe 4 ---------- */
+P.push({id: 'l6', group: 'Buchteil Müller/David', title: 'Umgang mit Risiko und Schlussfolgerungen', html: `
+<span class="tag">Lektion 6 · Gruppe 4 · Müller/David 2019, S. 110–112, 119–120, 131–133</span>
+<h1>Alternativen im Umgang mit Risiko und Schlussfolgerungen</h1>
+<p class="lead">Risiko im materiellen Sinn ist die Möglichkeit einer negativen Abweichung von einem Erwartungswert. Ausgangspunkt jeder Risikosteuerung ist die Identifikation des Risikos (Abb. 2.16).</p>
+<h2>Der Weg eines bestehenden Risikos</h2>
+<div class="tree"><ul><li><b>Bestehendes Risiko</b>
+ <ul>
+  <li><b>Keine Identifizierung</b> → Risiko wird unbewusst selbst getragen</li>
+  <li><b>Identifizierung</b>
+   <ul>
+    <li>Zu geringe Bewertung oder Ignoranz → Selbsttragen</li>
+    <li>Zutreffende Bewertung
+     <ul><li>Vermeidung</li><li>Streuung, Verminderung, Überwälzung, Kompensation</li><li>Bewusstes Selbsttragen, mit oder ohne Reservenbildung</li></ul></li>
+   </ul></li>
+ </ul></li></ul></div>
+<div class="grid2">
+ <div class="box"><h4>Ursachenbezogene Maßnahmen</h4><p>Risiken vermeiden, vermindern, Ursachen streuen. Beispiele: auf ein Auslandsprojekt verzichten, zwei Lieferanten statt einem.</p></div>
+ <div class="box"><h4>Wirkungsbezogene Maßnahmen</h4><p>Risikotragfähigkeit durch Reserven stärken, Risikokompensation (z. B. Kurssicherung), Folgen vermindern, Risiken überwälzen (z. B. Versicherung, Vertragsklauseln).</p></div>
+</div>
+<p>Da es kein Kriterium für die vollständige Identifikation aller Risiken gibt, bleibt immer ein Rest. Aufgabe des Investitionscontrollings ist es, Risiken geplanter und bestehender Investitionen zu identifizieren und Alternativen im Umgang mit ihnen zu entwickeln und zu bewerten. Der bewusste Umgang mit Risiken ist gesetzlich vorgeschrieben. Hinzu kommen Compliance-Anforderungen aus Gesetzen, Verträgen und internen Regeln.</p>
+<h2>Schlussfolgerungen</h2>
+<h3>Aus dem Zwischenfazit (S. 119 f.)</h3>
+<p>Hauptaufgabe ist die Sicherstellung der Rationalität der Investitionsentscheidungsprozesse, konkretisiert im modelltheoretischen, im organisatorisch-koordinativen Bereich und in der Informationsversorgung. Die Bereiche überschneiden sich, etwa bei Anreizsystemen. Die Aufgaben sind kontextabhängig: In kleinen und mittleren Unternehmen ist die Investition oft „Chefsache“, Koordination und formale Information sind dort weniger ausgeprägt.</p>
+<h3>Zum Einsatz von Modellen (S. 131 ff.)</h3>
+<p>Der praktische Einsatz eines Bewertungsmodells hängt von Merkmalen des <b>Unternehmens</b> (Struktur, Akteure, Kultur), des <b>Problems</b> und des <b>Modells</b> ab. Ein Modell muss das Problem abbilden können (<b>Problemadäquanz</b>) und zum Nutzer passen (<b>Nutzeradäquanz</b>). Die Nutzeradäquanz bestimmen:</p>
+<ul><li>Selbsterklärung und Komplexität der Ergebnisse</li><li>Kompatibilität und Kommunizierbarkeit des Verfahrens</li><li>Beschaffung der Inputdaten</li><li>Transparenz der Rechenvorgänge</li><li>Modellkosten</li><li>Aussagequalität</li></ul>
+<p>Die zutreffende Interpretation eines Bewertungsergebnisses ist ebenso wichtig wie seine exakte Ermittlung. Das erklärt, warum einfache Verfahren wie die Amortisationsrechnung in der Praxis verbreitet bleiben, obwohl sie methodisch schwächer sind.</p>
+${T('Selbsttragen', 'Das Unternehmen trägt die Folgen eines Risikos selbst. Bewusst geschieht das etwa bei kleinen Schäden, für die sich eine Versicherung nicht lohnt, idealerweise mit Reserven.')}
+${T('Compliance', 'Alle Aktivitäten, die die Einhaltung von Gesetzen, Verträgen und internen Vorschriften sicherstellen. Bei Auslandsinvestitionen gehört das ausländische Recht dazu.')}
+<div id="quiz"></div>`,
+quiz: [
+ {q: 'Ein Unternehmen schließt für eine neue Produktionsanlage eine Maschinenbruchversicherung ab. Welche Maßnahme ist das?', o: ['Vermeidung (ursachenbezogen)', 'Überwälzung (wirkungsbezogen)', 'Streuung (ursachenbezogen)', 'Unbewusstes Selbsttragen'], a: 1, w: 'Das Risiko bleibt bestehen, seine finanziellen Folgen werden auf die Versicherung übertragen.'},
+ {q: 'Ein Risiko wurde nie erkannt. Was geschieht laut Abb. 2.16?', o: ['Es wird vermieden', 'Es wird unbewusst selbst getragen', 'Es wird automatisch versichert', 'Es verschwindet'], a: 1, w: 'Ohne Identifizierung führt der Weg direkt zum Selbsttragen, und zwar unbewusst.'},
+ {q: 'Welcher Faktor bestimmt laut Buchteil die Nutzeradäquanz eines Modells?', o: ['Die Höhe der Investition', 'Die Transparenz der Rechenvorgänge', 'Die Branche', 'Der Kalkulationszinssatz'], a: 1, w: 'Genannt werden Selbsterklärung, Kommunizierbarkeit, Datenbeschaffung, Transparenz, Modellkosten und Aussagequalität.'},
+ {q: 'Warum sind Koordination und formale Informationsversorgung in kleinen und mittleren Unternehmen oft geringer ausgeprägt?', o: ['Weil dort keine Investitionen stattfinden', 'Weil Investitionen dort häufig „Chefsache“ sind und von wenigen Personen entschieden werden', 'Weil das Gesetz es so vorsieht', 'Weil KMU keine Controller beschäftigen dürfen'], a: 1, w: 'Das Buch betont die Kontextabhängigkeit der Controlling-Aufgaben.'}
+]});
+
+/* ---------- Lektion 7 ---------- */
+P.push({id: 'l7', group: 'Statische Verfahren', title: 'Überblick über die Verfahren', html: `
+<span class="tag">Lektion 7 · Skriptum 1.2</span>
+<h1>Statische und dynamische Investitionsrechenverfahren</h1>
+<p class="lead">Die Investitionsrechnung unterscheidet statische und dynamische Verfahren. Beide beantworten die Frage, ob sich eine Investition lohnt, mit unterschiedlichen Rechengrößen und Zeitbezügen.</p>
+<div class="scroll"><table>
+<tr><th>Statische Verfahren</th><th>Dynamische Verfahren</th></tr>
+<tr><td><b>Kostenvergleichsrechnung</b>: Vergleich der durchschnittlichen Kosten einer Periode</td><td><b>Kapitalwertmethode</b>: Barwert aller Zahlungen über die gesamte Nutzungsdauer</td></tr>
+<tr><td><b>Gewinnvergleichsrechnung</b>: Vergleich der durchschnittlichen Gewinne</td><td><b>Interne-Zinsfuß-Methode</b>: Verzinsung des jeweils gebundenen Kapitals</td></tr>
+<tr><td><b>Rentabilitätsrechnung</b>: durchschnittliche Verzinsung des eingesetzten Kapitals</td><td><b>Annuitätenmethode</b>: Kapitalwert als gleich hoher jährlicher Betrag</td></tr>
+<tr><td><b>Amortisationsrechnung</b>: Wiedergewinnungszeit des eingesetzten Kapitals</td><td>Dynamische Amortisationsrechnung</td></tr>
+</table></div>
+<div class="grid2">
+ <div class="box"><h4>Merkmale statischer Verfahren</h4><ul><li>beziehen sich auf eine (Durchschnitts-)Periode</li><li>berücksichtigen keine Interdependenzen</li><li>basieren auf Kosten und Erlösen</li></ul></div>
+ <div class="box"><h4>Merkmale dynamischer Verfahren</h4><ul><li>basieren auf Einzahlungen und Auszahlungen</li><li>beziehen sich auf alle Nutzungsperioden</li><li>verwenden finanzmathematische Methoden (Zeitwert des Geldes)</li></ul></div>
+</div>
+${T('Kosten und Auszahlungen', 'Kosten sind der bewertete Verzehr von Gütern für die Leistungserstellung einer Periode, etwa die Abschreibung. Auszahlungen sind Geldabflüsse, etwa der Kaufpreis einer Maschine im Anschaffungsjahr. Statische Verfahren rechnen mit Kosten, dynamische mit Zahlungen.')}
+<div id="quiz"></div>`,
+quiz: [
+ {q: 'Welche Aussage trifft auf statische Verfahren zu?', o: ['Sie zinsen Zahlungen auf den Investitionszeitpunkt ab', 'Sie beziehen sich auf eine Durchschnittsperiode und rechnen mit Kosten und Erlösen', 'Sie betrachten alle Perioden einzeln', 'Sie berücksichtigen Interdependenzen zwischen Projekten'], a: 1, w: 'Statische Verfahren verdichten die Nutzungsdauer zu einer Durchschnittsperiode.'},
+ {q: 'Welches Verfahren ist dynamisch?', o: ['Rentabilitätsrechnung', 'Gewinnvergleichsrechnung', 'Annuitätenmethode', 'Kostenvergleichsrechnung'], a: 2, w: 'Die Annuitätenmethode rechnet den Kapitalwert mit finanzmathematischen Faktoren in jährliche Beträge um.'}
+]});
+
+/* ---------- Lektion 8: Kostenvergleich ---------- */
+P.push({id: 'l8', group: 'Statische Verfahren', title: 'Kostenvergleichsrechnung', html: `
+<span class="tag">Lektion 8 · Skriptum 1.3.1</span>
+<h1>Kostenvergleichsrechnung</h1>
+<p class="lead">Verglichen werden die durchschnittlichen Kosten einer Periode. Den Zuschlag erhält die Alternative mit den geringsten Kosten. Unterstellt wird, dass alle Alternativen quantitativ und qualitativ dieselbe Leistung erbringen. Bei unterschiedlichen Mengen ist ein Stückkostenvergleich anzustellen.</p>
+<p>Neben fixen und variablen Betriebskosten sind die kalkulatorische Abschreibung und die kalkulatorischen Zinsen anzusetzen:</p>
+<div class="formula"><b>kalk. Abschreibung = (AK − RW) / ND</b></div>
+<div class="formula"><b>kalk. Zinsen = (AK + RW) / 2 × i</b> &nbsp; ohne Restwert: <b>AK / 2 × i</b></div>
+<p>Warum wird der Restwert bei den Zinsen addiert? Das gebundene Kapital sinkt durch die Rückflüsse gleichmäßig von den Anschaffungskosten auf den Restwert. Der Restwert bleibt aber bis zum Ende der Nutzungsdauer gebunden. Das durchschnittlich gebundene Kapital ist der Mittelwert aus Anfangs- und Endwert:</p>
+<div class="fig"><svg viewBox="0 0 600 250" role="img" aria-label="Kapitalbindung sinkt linear von AK auf RW, der Durchschnitt liegt bei (AK+RW)/2">
+ <line x1="60" y1="20" x2="60" y2="215" stroke="currentColor" stroke-width="1.5"/>
+ <line x1="60" y1="215" x2="580" y2="215" stroke="currentColor" stroke-width="1.5"/>
+ <polygon points="60,30 560,170 560,215 60,215" fill="var(--em)" opacity=".18"/>
+ <line x1="60" y1="30" x2="560" y2="170" stroke="var(--em)" stroke-width="5"/>
+ <line x1="60" y1="100" x2="560" y2="100" stroke="var(--pkd)" stroke-width="3" stroke-dasharray="9 7"/>
+ <circle cx="60" cy="30" r="7" fill="var(--em)"/><circle cx="560" cy="170" r="7" fill="var(--em)"/>
+ <text x="70" y="24" font-size="20" fill="currentColor">AK</text>
+ <text x="520" y="160" font-size="20" fill="currentColor">RW</text>
+ <text x="380" y="92" font-size="20" fill="var(--pkd)">(AK + RW) / 2</text>
+ <text x="40" y="238" font-size="18" fill="currentColor">t₀</text>
+ <text x="545" y="238" font-size="18" fill="currentColor">ND</text>
+</svg>
+<div class="legend"><span><i></i>gebundenes Kapital</span><span><i class="d"></i>durchschnittlich gebundenes Kapital</span></div></div>
+<h2>Beispiel aus dem Skriptum</h2>
+<div class="scroll"><table>
+<tr><th></th><th class="n">Objekt I</th><th class="n">Objekt II</th></tr>
+<tr><td>Anschaffungskosten (RW 0, ND 10, i 10 %)</td><td class="n">200.000</td><td class="n">100.000</td></tr>
+<tr><td>kalk. Abschreibung</td><td class="n">20.000</td><td class="n">10.000</td></tr>
+<tr><td>kalk. Zinsen</td><td class="n">10.000</td><td class="n">5.000</td></tr>
+<tr><td>übrige Fixkosten</td><td class="n">17.000</td><td class="n">15.000</td></tr>
+<tr><td>Summe fixe Kosten</td><td class="n">47.000</td><td class="n">30.000</td></tr>
+<tr><td>Summe variable Kosten (20.000 Stk.)</td><td class="n">295.000</td><td class="n">326.000</td></tr>
+<tr class="sum"><td>Gesamtkosten €/Jahr</td><td class="n">342.000</td><td class="n">356.000</td></tr>
+</table></div>
+<p>Objekt I verursacht um 14.000 €/Jahr weniger Kosten und ist nach der Kostenvergleichsrechnung vorzuziehen, obwohl es doppelt so teuer in der Anschaffung ist.</p>
+${T('Kalkulatorische Zinsen', 'Zinsen auf das gebundene Kapital, unabhängig davon, ob es mit Eigen- oder Fremdkapital finanziert ist. Sie bilden die Opportunitätskosten ab: Das Geld könnte anderswo Zinsen bringen.')}
+${T('Kritische Menge', 'Ausbringungsmenge, bei der zwei Alternativen gleich hohe Kosten verursachen. Darunter ist die Anlage mit den niedrigeren Fixkosten günstiger, darüber jene mit den niedrigeren variablen Kosten je Stück.')}
+<div id="calc"></div>
+<div id="quiz"></div>`,
+calc: [
+ {t: 'Aufgabe K1 · Periodenkostenvergleich', d: `<p>Zwei Maschinen stehen zur Wahl. Beide fertigen 10.000 Stück pro Jahr, Nutzungsdauer 6 Jahre, kalkulatorischer Zinssatz 8 %.</p>
+ <div class="scroll"><table><tr><th></th><th class="n">Maschine A</th><th class="n">Maschine B</th></tr>
+ <tr><td>Anschaffungskosten</td><td class="n">120.000 €</td><td class="n">80.000 €</td></tr>
+ <tr><td>Restwert</td><td class="n">0 €</td><td class="n">8.000 €</td></tr>
+ <tr><td>sonstige Fixkosten pro Jahr</td><td class="n">9.000 €</td><td class="n">7.000 €</td></tr>
+ <tr><td>variable Kosten je Stück</td><td class="n">4,50 €</td><td class="n">6,20 €</td></tr></table></div>`,
+  f: [['kalk. Abschreibung B (€)', 12000, 1], ['kalk. Zinsen B (€)', 3520, 1], ['Gesamtkosten A (€/Jahr)', 78800, 1], ['Gesamtkosten B (€/Jahr)', 84520, 1]],
+  s: `<ol><li>A: Abschreibung 120.000 / 6 = 20.000; Zinsen 120.000 / 2 × 0,08 = 4.800</li><li>B: Abschreibung (80.000 − 8.000) / 6 = 12.000; Zinsen (80.000 + 8.000) / 2 × 0,08 = 3.520</li><li>Fixkosten A: 20.000 + 4.800 + 9.000 = 33.800; B: 12.000 + 3.520 + 7.000 = 22.520</li><li>Variable Kosten A: 4,50 × 10.000 = 45.000; B: 6,20 × 10.000 = 62.000</li><li>Gesamtkosten A: 78.800 €; B: 84.520 €. A ist um 5.720 € pro Jahr günstiger.</li></ol>`},
+ {t: 'Aufgabe K2 · Kritische Menge', d: `<p>Ab welcher Jahresmenge ist Maschine A (Daten aus K1) günstiger als Maschine B? Runden Sie auf ganze Stück.</p>`,
+  f: [['Kritische Menge (Stück)', 6635, 1.5]],
+  s: `<ol><li>Kostenfunktionen: K<sub>A</sub> = 33.800 + 4,50 x; K<sub>B</sub> = 22.520 + 6,20 x</li><li>Gleichsetzen: 33.800 + 4,50 x = 22.520 + 6,20 x</li><li>11.280 = 1,70 x → x ≈ 6.635 Stück</li><li>Über rund 6.635 Stück ist A günstiger, darunter B.</li></ol>`}
+],
+quiz: [
+ {q: 'Warum wird der Restwert bei den kalkulatorischen Zinsen zu den Anschaffungskosten addiert?', o: ['Weil der Restwert eine zusätzliche Auszahlung ist', 'Weil der Restwert bis zum Ende der Nutzungsdauer gebunden bleibt und das Durchschnittskapital erhöht', 'Weil das Finanzamt es verlangt', 'Weil der Restwert abgeschrieben wird'], a: 1, w: 'Das Kapital sinkt von AK auf RW. Der Durchschnitt ist (AK + RW) / 2.'},
+ {q: 'Wann ist statt eines Periodenkostenvergleichs ein Stückkostenvergleich anzustellen?', o: ['Wenn die Nutzungsdauern gleich sind', 'Wenn die Alternativen unterschiedliche Mengen leisten', 'Immer bei Ersatzinvestitionen', 'Wenn kein Restwert vorliegt'], a: 1, w: 'Bei unterschiedlicher Leistung sind die Periodenkosten nicht vergleichbar.'}
+]});
+
+/* ---------- Lektion 9: Gewinnvergleich ---------- */
+P.push({id: 'l9', group: 'Statische Verfahren', title: 'Gewinnvergleichsrechnung', html: `
+<span class="tag">Lektion 9 · Skriptum 1.3.2</span>
+<h1>Gewinnvergleichsrechnung</h1>
+<p class="lead">Die Gewinnvergleichsrechnung baut auf der Kostenvergleichsrechnung auf und berücksichtigt zusätzlich die durchschnittlichen Umsatzerlöse. Ohne Alternative muss der Gewinn positiv sein. Bei Alternativen erhält die Investition mit dem höchsten Gewinn den Zuschlag.</p>
+<div class="formula"><b>Gewinn = Erlöse − (fixe Kosten + variable Kosten)</b>, fixe Kosten einschließlich kalk. Abschreibung und kalk. Zinsen</div>
+<h2>Fortsetzung des Skriptum-Beispiels</h2>
+<div class="scroll"><table>
+<tr><th></th><th class="n">Objekt I</th><th class="n">Objekt II</th></tr>
+<tr><td>Nettoverkaufspreis je Stück</td><td class="n">19 €</td><td class="n">20 €</td></tr>
+<tr><td>Erlöse (20.000 Stk.)</td><td class="n">380.000</td><td class="n">400.000</td></tr>
+<tr><td>Gesamtkosten</td><td class="n">342.000</td><td class="n">356.000</td></tr>
+<tr class="sum"><td>Gewinn €/Jahr</td><td class="n">38.000</td><td class="n">44.000</td></tr>
+</table></div>
+<p>Nach dem Kostenvergleich war Objekt I vorteilhaft, nach dem Gewinnvergleich ist es Objekt II, weil dessen Produkte einen höheren Preis erzielen. Die Verfahren stellen unterschiedliche Fragen. Der Kostenvergleich ist nur zulässig, wenn die Erlöse aller Alternativen gleich sind.</p>
+<div id="calc"></div>
+<div id="quiz"></div>`,
+calc: [
+ {t: 'Aufgabe G1 · Gewinnvergleich bei unterschiedlicher Menge', d: `<p>Maschine A und B wie in K1. Maschine B ist leistungsfähiger: Mit ihr lassen sich 12.000 Stück absetzen, mit A nur 10.000 Stück. Der Verkaufspreis beträgt in beiden Fällen 9,00 € je Stück.</p>`,
+  f: [['Gewinn A (€/Jahr)', 11200, 1], ['Gesamtkosten B bei 12.000 Stk. (€/Jahr)', 96920, 1], ['Gewinn B (€/Jahr)', 11080, 1], ['Stückkosten B (€/Stk., 2 Dez.)', 8.08, 0.006]],
+  s: `<ol><li>A: Erlöse 10.000 × 9,00 = 90.000; Kosten 78.800; Gewinn 11.200 €</li><li>B: Kosten 22.520 + 6,20 × 12.000 = 96.920; Erlöse 12.000 × 9,00 = 108.000; Gewinn 11.080 €</li><li>Stückkosten A: 78.800 / 10.000 = 7,88 €; B: 96.920 / 12.000 ≈ 8,08 €</li><li>A erzielt trotz geringerer Menge einen etwas höheren Gewinn. Ein Periodenkostenvergleich wäre hier unzulässig, weil die Mengen verschieden sind.</li></ol>`}
+],
+quiz: [
+ {q: 'Im Skriptum-Beispiel ist Objekt I kostengünstiger, Objekt II gewinnstärker. Woran liegt das?', o: ['An einem Rechenfehler', 'Objekt II erzielt einen höheren Verkaufspreis, der den Kostennachteil übersteigt', 'An den kalkulatorischen Zinsen', 'Objekt II hat eine längere Nutzungsdauer'], a: 1, w: 'Erlöse 400.000 statt 380.000 €: Der Mehrerlös von 20.000 € übersteigt die Mehrkosten von 14.000 €.'},
+ {q: 'Was berücksichtigt die Gewinnvergleichsrechnung NICHT?', o: ['Erlöse', 'Kalkulatorische Abschreibung', 'Das eingesetzte Kapital im Verhältnis zum Gewinn', 'Variable Kosten'], a: 2, w: 'Den Gewinn ins Verhältnis zum Kapital setzt erst die Rentabilitätsrechnung.'}
+]});
+
+/* ---------- Lektion 10: Rentabilität ---------- */
+P.push({id: 'l10', group: 'Statische Verfahren', title: 'Rentabilitätsrechnung', html: `
+<span class="tag">Lektion 10 · Skriptum 1.3.3</span>
+<h1>Rentabilitätsrechnung</h1>
+<p class="lead">Die Rentabilitätsrechnung erlaubt eine Aussage über die absolute Vorteilhaftigkeit. Maßstab ist die durchschnittliche jährliche Verzinsung des eingesetzten Kapitals. Sie ist mit einer Mindestverzinsung zu vergleichen.</p>
+<div class="formula"><b>R = (E − K) / durchschnittlicher Kapitaleinsatz × 100</b><br>mit K = Kosten <u>ohne</u> kalk. Zinsen und <b>durchschn. Kapitaleinsatz = (AK + RW) / 2</b></div>
+<p>Warum ohne kalkulatorische Zinsen? Wer die Zinsen als Kosten abzieht, erhält nur die Verzinsung, die über den kalkulatorischen Zins hinausgeht. Gesucht ist aber die gesamte Verzinsung.</p>
+<h2>Zwei gleichwertige Schreibweisen</h2>
+<p>In den Einfachen Beispielen (Bsp. 4) lautet die Formel (Gewinn + kalk. Zinsen) / durchschnittliches Kapital. Das führt zum selben Ergebnis, denn der Gewinn nach Zinsen plus die Zinsen ergibt E − K ohne Zinsen. Beispiel 4 setzt allerdings AK / 2 als Kapital an und vernachlässigt damit einen allfälligen Restwert. Liegt ein Restwert vor, gilt (AK + RW) / 2.</p>
+<div class="formula">Maschine A aus Bsp. 4: (20.000 + 5.000) / (100.000 / 2) = 50 % &nbsp; Maschine B: (25.000 + 6.000) / 60.000 ≈ 51,7 %</div>
+<h2>Beispiel aus dem Skriptum</h2>
+<div class="scroll"><table>
+<tr><th></th><th class="n">Investition 1</th><th class="n">Investition 2</th></tr>
+<tr><td>AK / RW</td><td class="n">90.000 / 10.000</td><td class="n">88.020 / 8.000</td></tr>
+<tr><td>Erlöse</td><td class="n">112.300,00</td><td class="n">114.230,00</td></tr>
+<tr><td>Gesamtkosten ohne Zinsen</td><td class="n">90.333,33</td><td class="n">87.336,67</td></tr>
+<tr><td>durchschn. Kapitaleinsatz</td><td class="n">50.000,00</td><td class="n">48.010,00</td></tr>
+<tr class="sum"><td>Rentabilität</td><td class="n">43,93 %</td><td class="n">56,02 %</td></tr>
+</table></div>
+<div id="calc"></div>
+<div id="quiz"></div>`,
+calc: [
+ {t: 'Aufgabe R1 · Rentabilität', d: `<p>Daten aus K1 und G1: A mit Erlösen 90.000 €, B mit Erlösen 108.000 € (12.000 Stk.). Berechnen Sie die Rentabilität in Prozent (2 Dezimalstellen).</p>`,
+  f: [['durchschn. Kapitaleinsatz B (€)', 44000, 1], ['Rentabilität A (%)', 26.67, 0.011], ['Rentabilität B (%)', 33.18, 0.011]],
+  s: `<ol><li>A: Kosten ohne Zinsen 78.800 − 4.800 = 74.000; E − K = 16.000; Kapital 120.000 / 2 = 60.000; R = 16.000 / 60.000 = 26,67 %</li><li>B: Kosten ohne Zinsen 96.920 − 3.520 = 93.400; E − K = 14.600; Kapital (80.000 + 8.000) / 2 = 44.000; R = 14.600 / 44.000 = 33,18 %</li><li>Kontrolle über Gewinn + Zinsen: A 11.200 + 4.800 = 16.000; B 11.080 + 3.520 = 14.600</li><li>B verzinst das eingesetzte Kapital deutlich besser, obwohl A den höheren Gewinn erzielt.</li></ol>`}
+],
+quiz: [
+ {q: 'Warum werden in der Rentabilitätsrechnung keine kalkulatorischen Zinsen abgezogen?', o: ['Weil sie steuerlich nicht abzugsfähig sind', 'Weil sonst nur die über den kalkulatorischen Zins hinausgehende Verzinsung ermittelt würde', 'Weil die Zinsen bereits im Restwert stecken', 'Weil sie in der Praxis vernachlässigbar sind'], a: 1, w: 'Gesucht ist die gesamte Verzinsung des eingesetzten Kapitals.'},
+ {q: 'Sind (Gewinn + kalk. Zinsen) / Kapital und (E − K ohne Zinsen) / Kapital gleichwertig?', o: ['Ja, beide Zähler sind identisch', 'Nein, die erste Formel zählt die Zinsen doppelt', 'Nur ohne Restwert', 'Nur bei gleicher Nutzungsdauer'], a: 0, w: 'Gewinn = E − K ohne Zinsen − Zinsen. Addiert man die Zinsen wieder, erhält man E − K ohne Zinsen. Unterschiede entstehen nur beim Kapitaleinsatz, wenn der Restwert vernachlässigt wird.'}
+]});
+
+/* ---------- Lektion 11: Amortisation ---------- */
+P.push({id: 'l11', group: 'Statische Verfahren', title: 'Amortisationsrechnung', html: `
+<span class="tag">Lektion 11 · Skriptum 1.3.4</span>
+<h1>Amortisationsrechnung (Pay-off)</h1>
+<p class="lead">Die Amortisationsrechnung ermittelt, wie lange es dauert, bis das eingesetzte Kapital über die Rückflüsse wieder hereingeholt ist. Sie dient der Einschätzung des Risikos, gemessen an Liquidität, Sicherheit und Unabhängigkeit. Die Rentabilität untersucht sie nicht.</p>
+<h2>Durchschnittsrechnung</h2>
+<div class="formula"><b>Amortisationszeit = Kapitaleinsatz / (durchschn. Gewinn + Abschreibung p. a.)</b></div>
+<p>Beispiel Skriptum: AK 100.000, Abschreibung 12.500, Gewinn 20.000, Rückfluss 32.500 → 3,08 Jahre. Gefordert waren 3 Jahre, die Investition ist daher nicht vorteilhaft.</p>
+<h2>Kumulationsrechnung</h2>
+<p>Die jährlichen Rückflüsse werden einzeln erfasst und aufsummiert, bis der Kapitaleinsatz erreicht ist. Im Skriptum-Beispiel sind nach 3 Jahren 78.000 €, nach 4 Jahren 103.000 € zurückgeflossen. Die Amortisation liegt bei knapp 4 Jahren (3 + 22.000 / 25.000 = 3,88 Jahre) und damit deutlich über dem Durchschnittswert von 3,08 Jahren.</p>
+<h2>Dynamische Amortisationsrechnung</h2>
+<p>Die Rückflüsse werden mit 1 / q<sup>n</sup> abgezinst und kumuliert. Beispiel Skriptum: AK 100.000, i = 10 %.</p>
+<div class="scroll"><table>
+<tr><th>Jahr</th><th class="n">Rückfluss</th><th class="n">Abzinsungsfaktor</th><th class="n">Barwert</th><th class="n">kumuliert</th></tr>
+<tr><td>1</td><td class="n">44.000</td><td class="n">0,909091</td><td class="n">40.000</td><td class="n">40.000</td></tr>
+<tr><td>2</td><td class="n">40.000</td><td class="n">0,826446</td><td class="n">33.058</td><td class="n">73.058</td></tr>
+<tr><td>3</td><td class="n">46.000</td><td class="n">0,751315</td><td class="n">34.560</td><td class="n">107.618</td></tr>
+</table></div>
+<p>Die Amortisation fällt in das 3. Jahr (interpoliert rund 2,78 Jahre).</p>
+<div id="calc"></div>
+<div id="quiz"></div>`,
+calc: [
+ {t: 'Aufgabe A1 · Durchschnittsrechnung', d: `<p>Daten aus K1, G1: Maschine A (Kapitaleinsatz 120.000 €, Gewinn 11.200 €, Abschreibung 20.000 €) und Maschine B (80.000 €, Gewinn 11.080 €, Abschreibung 12.000 €). Amortisationszeit in Jahren, 2 Dezimalstellen.</p>`,
+  f: [['Amortisationszeit A (Jahre)', 3.85, 0.006], ['Amortisationszeit B (Jahre)', 3.47, 0.006]],
+  s: `<ol><li>A: 120.000 / (11.200 + 20.000) = 120.000 / 31.200 = 3,85 Jahre</li><li>B: 80.000 / (11.080 + 12.000) = 80.000 / 23.080 = 3,47 Jahre</li><li>B amortisiert sich schneller und ist nach diesem Kriterium weniger riskant.</li></ol>`},
+ {t: 'Aufgabe A2 · Kumulationsrechnung', d: `<p>Maschine A (120.000 €) bringt folgende Rückflüsse: Jahr 1: 25.000 €, Jahr 2: 30.000 €, Jahr 3: 35.000 €, Jahr 4: 40.000 €, Jahr 5: 30.000 €. Berechnen Sie die kumulierten Rückflüsse nach Jahr 3 und die Amortisationszeit (linear interpoliert, 2 Dezimalstellen).</p>`,
+  f: [['kumulierter Rückfluss nach Jahr 3 (€)', 90000, 1], ['Amortisationszeit (Jahre)', 3.75, 0.006]],
+  s: `<ol><li>Kumuliert: 25.000 → 55.000 → 90.000 → 130.000</li><li>Nach 3 Jahren fehlen 120.000 − 90.000 = 30.000 €</li><li>Im 4. Jahr fließen 40.000 € zurück: 30.000 / 40.000 = 0,75</li><li>Amortisationszeit = 3,75 Jahre</li></ol>`}
+],
+quiz: [
+ {q: 'Was misst die Amortisationsrechnung in erster Linie?', o: ['Die Rentabilität', 'Das Risiko im Sinne der Kapitalrückgewinnung', 'Den Gewinn je Stück', 'Den Kapitalwert'], a: 1, w: 'Sie zeigt, wie lange Kapital gebunden und damit gefährdet ist.'},
+ {q: 'Warum liefert die Kumulationsrechnung oft ein anderes Ergebnis als die Durchschnittsrechnung?', o: ['Weil sie mit Zinsen rechnet', 'Weil sie die tatsächliche zeitliche Verteilung der Rückflüsse berücksichtigt', 'Weil sie den Restwert ignoriert', 'Sie liefert immer dasselbe Ergebnis'], a: 1, w: 'Fallen die hohen Rückflüsse erst spät an, dauert die Amortisation länger als der Durchschnitt vermuten lässt.'}
+]});
+
+/* ---------- Lektion 12: Kritische Würdigung ---------- */
+P.push({id: 'l12', group: 'Statische Verfahren', title: 'Kritische Würdigung', html: `
+<span class="tag">Lektion 12 · Einfache Beispiele, Bsp. 5</span>
+<h1>Kritische Würdigung der statischen Verfahren</h1>
+<p class="lead">Die Aufgaben K1 bis A2 zeigen ein typisches Bild: Je nach Verfahren wird eine andere Maschine empfohlen.</p>
+<div class="scroll"><table>
+<tr><th>Verfahren</th><th class="n">Maschine A</th><th class="n">Maschine B</th><th>Empfehlung</th></tr>
+<tr><td>Kosten bei je 10.000 Stk.</td><td class="n">78.800 €</td><td class="n">84.520 €</td><td>A</td></tr>
+<tr><td>Gewinn (A 10.000, B 12.000 Stk.)</td><td class="n">11.200 €</td><td class="n">11.080 €</td><td>A (knapp)</td></tr>
+<tr><td>Rentabilität</td><td class="n">26,67 %</td><td class="n">33,18 %</td><td>B</td></tr>
+<tr><td>Amortisation</td><td class="n">3,85 J.</td><td class="n">3,47 J.</td><td>B</td></tr>
+</table></div>
+<h2>Leitfrage: Bsp. 5 ergibt zweimal 3,33 Jahre. Sind die Anlagen gleichwertig?</h2>
+<p>Anlage X (200.000 €, Rückfluss 60.000 €) und Anlage Y (250.000 €, Rückfluss 75.000 €) amortisieren sich beide nach 3,33 Jahren. Gleichwertig sind sie damit nicht: Die Amortisationszeit sagt nichts über die Zeit danach. Wie lange fließen nach der Amortisation noch Rückflüsse? Y bindet 50.000 € mehr Kapital, erwirtschaftet aber auch 15.000 € mehr pro Jahr. Bei gleicher Nutzungsdauer erzielt Y über die gesamte Laufzeit den höheren Überschuss. Die Entscheidung braucht weitere Kriterien, etwa die Rentabilität oder einen Kapitalwert.</p>
+<h2>Schwächen im Überblick</h2>
+<div class="grid2">
+ <div class="box"><h4>Eine Durchschnittsperiode</h4><p>Zeitliche Unterschiede der Rückflüsse gehen verloren. 100 € heute zählen gleich viel wie 100 € in fünf Jahren.</p></div>
+ <div class="box"><h4>Kosten statt Zahlungen</h4><p>Abschreibungen sind keine Zahlungen; der Zeitpunkt der Anschaffungsauszahlung wird geglättet.</p></div>
+ <div class="box"><h4>Keine Interdependenzen</h4><p>Wirkungen auf andere Projekte, Finanzierung oder Steuern bleiben unberücksichtigt.</p></div>
+ <div class="box"><h4>Isolierte Kriterien</h4><p>Kosten, Gewinn, Rentabilität und Amortisation beantworten verschiedene Fragen und können sich widersprechen.</p></div>
+</div>
+<p>Stärken sind Einfachheit, geringe Datenanforderungen und gute Kommunizierbarkeit. Das erklärt ihre Verbreitung (vgl. Nutzeradäquanz in Lektion 6).</p>
+<div id="quiz"></div>`,
+quiz: [
+ {q: 'Zwei Anlagen haben dieselbe Amortisationszeit. Welche Aussage ist richtig?', o: ['Sie sind gleich vorteilhaft', 'Über die Zeit nach der Amortisation und die Rentabilität sagt die Kennzahl nichts aus', 'Die billigere Anlage ist immer vorzuziehen', 'Die Anlage mit höherem Kapitaleinsatz ist riskanter und daher abzulehnen'], a: 1, w: 'Die Amortisationszeit ist ein Risikomaß. Für die Vorteilhaftigkeit braucht es weitere Kriterien.'},
+ {q: 'Welche Schwäche teilen alle statischen Verfahren?', o: ['Sie benötigen einen Kalkulationszinssatz', 'Sie vernachlässigen den Zeitwert des Geldes', 'Sie sind schwer verständlich', 'Sie benötigen Zahlungsreihen für jedes Jahr'], a: 1, w: 'Sie rechnen mit einer Durchschnittsperiode und zinsen nicht ab.'}
+]});
+
+/* ---------- Lektion 13: Finanzmathematik ---------- */
+P.push({id: 'l13', group: 'Brücke zu den dynamischen Verfahren', title: 'Finanzmathematische Grundlagen', html: `
+<span class="tag">Lektion 13 · Grundlagen Finanzmathematik.xlsx</span>
+<h1>Finanzmathematische Grundlagen</h1>
+<p class="lead">Ein Euro heute ist mehr wert als ein Euro in der Zukunft, weil er bis dahin angelegt werden kann. Um Zahlungen verschiedener Zeitpunkte vergleichbar zu machen, werden sie auf einen gemeinsamen Zeitpunkt auf- oder abgezinst. Dabei gilt q = 1 + i.</p>
+<div class="grid2">
+ <div class="box"><h4>Aufzinsen (Endwert)</h4><p><b>K<sub>n</sub> = K<sub>0</sub> × q<sup>n</sup></b><br>1.000 € zu 6 % über 5 Jahre: 1.000 × 1,06<sup>5</sup> = 1.338,23 €</p></div>
+ <div class="box"><h4>Abzinsen (Barwert)</h4><p><b>K<sub>0</sub> = K<sub>n</sub> × q<sup>−n</sup></b><br>10.000 € in 3 Jahren bei 10 %: 10.000 × 1,1<sup>−3</sup> = 7.513,15 €</p></div>
+ <div class="box"><h4>Rentenbarwert</h4><p><b>R<sub>0</sub> = r × (q<sup>n</sup> − 1) / (i × q<sup>n</sup>)</b><br>gleich hohe Zahlungen r über n Jahre</p></div>
+ <div class="box"><h4>Ewige Rente</h4><p><b>R<sub>0</sub> = r / i</b><br>Zahlungen ohne zeitliches Ende, z. B. Stiftungserträge</p></div>
+</div>
+<h2>Barwert einer Zahlungsreihe</h2>
+<p>Zahlungen 1.000, 2.000 und 3.000 € am Ende der Jahre 1 bis 3, i = 8 % (Excel-Blatt „Examples“):</p>
+<div class="tl"><div>t₀<small>Summe Barwerte</small><b>5.022,10</b></div><div>t₁<small>1.000 / 1,08</small>925,93</div><div>t₂<small>2.000 / 1,08²</small>1.714,68</div><div>t₃<small>3.000 / 1,08³</small>2.381,50</div></div>
+<h2>Alltagsbeispiele aus der Übung</h2>
+<ul><li><b>Gehalt:</b> 50.000 € steigen um 10 %, 8 % und 6 %. Die Gesamterhöhung beträgt 1,10 × 1,08 × 1,06 − 1 = 25,93 % und nicht 24 %, weil jede Erhöhung auf der vorherigen aufbaut.</li><li><b>Kaufkraft einer Pension:</b> 5.200 € in 12 Jahren entsprechen bei 3,5 % Inflation heute 5.200 / 1,035<sup>12</sup> ≈ 3.441 €.</li><li><b>Zusatzpension:</b> Wer in 47 Jahren eine Kaufkraft von heute 1.500 € monatlich haben will, braucht bei 3 % Inflation rund 1.500 × 1,03<sup>47</sup> ≈ 6.018 €.</li></ul>
+<h2>Zum Kalkulationszinssatz</h2>
+<p>In der Excel-Übung wird der Zinssatz additiv aus Inflation (8 %), Risiko (20 %) und Alternativveranlagung (5 %) zu 33 % gebildet. Das ist als Diskussionsbeispiel gedacht: Die Rendite einer Alternativveranlagung enthält die erwartete Inflation in der Regel bereits. Eine bloße Addition zählt sie doppelt. Die Herleitung des Kalkulationszinssatzes (sichere Marktrendite plus Risikozuschlag) wird am Freitagabend vertieft.</p>
+${T('Abzinsungsfaktor', 'q<sup>−n</sup> = 1 / (1 + i)<sup>n</sup>. Er gibt an, was 1 € in n Jahren heute wert ist. Bei 10 % und 2 Jahren: 0,826446.')}
+${T('Rentenbarwertfaktor (RBF)', '(q<sup>n</sup> − 1) / (i × q<sup>n</sup>). Barwert von n jährlichen Zahlungen zu je 1 €. Bei 10 % und 3 Jahren: 2,486852.')}
+<div id="calc"></div>
+<div id="quiz"></div>`,
+calc: [
+ {t: 'Aufgabe F1 · Auf- und Abzinsung', d: `<p>a) Auf welchen Betrag wachsen 25.000 € in 4 Jahren bei 5 % Zinsen? b) Welchen Barwert hat eine Zahlung von 40.000 € in 5 Jahren bei 7 %? (jeweils 2 Dezimalstellen)</p>`,
+  f: [['a) Endwert (€)', 30387.66, 0.02], ['b) Barwert (€)', 28519.45, 0.02]],
+  s: `<ol><li>a) 25.000 × 1,05<sup>4</sup> = 25.000 × 1,21550625 = 30.387,66 €</li><li>b) 40.000 × 1,07<sup>−5</sup> = 40.000 × 0,71298618 = 28.519,45 €</li></ol>`},
+ {t: 'Aufgabe F2 · Rentenbarwert und ewige Rente', d: `<p>a) Barwert von 1.000 € jährlich über 3 Jahre bei 6 %. b) Barwert einer ewigen Rente von 5.000 € jährlich bei 4 %. (2 Dezimalstellen)</p>`,
+  f: [['a) Rentenbarwert (€)', 2673.01, 0.02], ['b) Barwert ewige Rente (€)', 125000, 0.5]],
+  s: `<ol><li>a) RBF = (1,06³ − 1) / (0,06 × 1,06³) = 0,191016 / 0,071461 = 2,673012; 1.000 × 2,673012 = 2.673,01 €</li><li>b) 5.000 / 0,04 = 125.000 €</li></ol>`}
+],
+quiz: [
+ {q: 'Ein Gehalt steigt zwei Jahre hintereinander um je 5 %. Wie hoch ist die Gesamtsteigerung?', o: ['10,00 %', '10,25 %', '9,75 %', '5,00 %'], a: 1, w: '1,05 × 1,05 = 1,1025. Die zweite Erhöhung bezieht sich auf das bereits erhöhte Gehalt.'},
+ {q: 'Was gibt der Barwert einer zukünftigen Zahlung an?', o: ['Ihren Wert zum Ende der Laufzeit', 'Ihren heutigen Wert bei gegebenem Zinssatz', 'Die Summe der Zinsen', 'Den Nominalwert'], a: 1, w: 'Der Barwert ist der auf t₀ abgezinste Wert.'},
+ {q: 'Was ist am additiv gebildeten Zinssatz von 33 % (8 % Inflation + 20 % Risiko + 5 % Alternativveranlagung) methodisch problematisch?', o: ['Nichts', 'Die Inflation ist in der Alternativrendite meist schon enthalten und wird doppelt gezählt', 'Der Risikozuschlag ist zu niedrig', 'Zinssätze dürfen nicht addiert werden'], a: 1, w: 'Die Alternativrendite ist eine nominale Größe, sie enthält Inflationserwartungen bereits.'}
+]});
+
+/* ---------- Lektion 14: Dynamische Verfahren ---------- */
+P.push({id: 'l14', group: 'Brücke zu den dynamischen Verfahren', title: 'Dynamische Verfahren im Überblick', html: `
+<span class="tag">Lektion 14 · Skriptum 1.4 · Example_NPV_IRR.xlsx</span>
+<h1>Kapitalwert, interner Zinsfuß und Annuität</h1>
+<p class="lead">Dynamische Verfahren rechnen mit Ein- und Auszahlungen jeder Periode und zinsen sie auf den Investitionszeitpunkt ab. Kalkulatorische Abschreibungen und Zinsen werden nicht angesetzt: Die Anschaffung ist als Auszahlung in t₀ enthalten, die Verzinsung erfolgt über die Abzinsung.</p>
+<h2>Kapitalwert (KW)</h2>
+<div class="formula"><b>KW = −I₀ + Σ (Einzahlungsüberschuss<sub>t</sub> × q<sup>−t</sup>)</b><br>Einzelinvestition vorteilhaft bei KW &gt; 0; bei Alternativen höchster KW</div>
+<p>Grundbeispiel (Excel-Blatt „Einfaches Beispiel KW“): Investition 10.000 €, drei Rückflüsse zu je 4.000 €, i = 10 %.</p>
+<div class="tl"><div>t₀<small>Investition</small>−10.000,00</div><div>t₁<small>4.000 / 1,1</small>3.636,36</div><div>t₂<small>4.000 / 1,1²</small>3.305,79</div><div>t₃<small>4.000 / 1,1³</small>3.005,26</div></div>
+<p>Summe der Barwerte 9.947,41 €, Kapitalwert <b>−52,59 €</b>. Die Investition erreicht die geforderte Verzinsung von 10 % knapp nicht.</p>
+<h2>Interner Zinsfuß</h2>
+<p>Der interne Zinsfuß ist der Zinssatz, bei dem der Kapitalwert null wird. Er gibt die Verzinsung des jeweils noch nicht amortisierten Kapitals an. Im Beispiel liegt er bei rund <b>9,70 %</b>, also knapp unter 10 %. Daher ist der Kapitalwert bei 10 % leicht negativ. In Excel: =IKV(Werte) bzw. =IRR(values).</p>
+<h2>Annuitätenmethode</h2>
+<p>Der Kapitalwert wird in gleich hohe jährliche Beträge umgerechnet. Dazu dient der Wiedergewinnungsfaktor (WGF), der Kehrwert des Rentenbarwertfaktors:</p>
+<div class="formula"><b>WGF = i × q<sup>n</sup> / (q<sup>n</sup> − 1)</b> &nbsp;&nbsp; <b>Annuität = KW × WGF</b></div>
+<p class="src">Hinweis: Im Skriptum 1.4.3 ist irrtümlich der Rentenbarwertfaktor (q<sup>n</sup> − 1) / (i × q<sup>n</sup>) abgedruckt. Richtig ist der hier angegebene Kehrwert.</p>
+<h2>Dynamische und statische Amortisation im Vergleich</h2>
+<p>Die dynamische Amortisation berücksichtigt den Zeitwert des Geldes und ist daher immer länger als eine statische Kumulationsrechnung mit denselben Rückflüssen. Im Grundbeispiel amortisieren sich 10.000 € statisch nach 2,5 Jahren. Abgezinst mit 10 % wird der Kapitaleinsatz in drei Jahren nicht erreicht.</p>
+<div id="calc"></div>
+<div id="quiz"></div>`,
+calc: [
+ {t: 'Aufgabe D1 · Kapitalwert und Annuität', d: `<p>Grundbeispiel mit 10.000 € Investition und drei Rückflüssen zu je 4.000 €, nun mit einem Kalkulationszinssatz von 8 %. Berechnen Sie den Kapitalwert und die Annuität (2 Dezimalstellen).</p>`,
+  f: [['Kapitalwert bei 8 % (€)', 308.39, 0.02], ['Wiedergewinnungsfaktor (4 Dez.)', 0.388, 0.00006], ['Annuität (€)', 119.66, 0.03]],
+  s: `<ol><li>RBF (8 %, 3 J.) = (1,08³ − 1) / (0,08 × 1,08³) = 2,577097</li><li>Barwert der Rückflüsse: 4.000 × 2,577097 = 10.308,39 €</li><li>KW = 10.308,39 − 10.000 = 308,39 €</li><li>WGF = 0,08 × 1,08³ / (1,08³ − 1) = 0,388034 ≈ 0,3880</li><li>Annuität = 308,39 × 0,388034 = 119,66 € pro Jahr</li><li>Bei 8 % ist die Investition vorteilhaft. Sie liefert über die geforderte Verzinsung hinaus jährlich rund 120 €.</li></ol>`}
+],
+quiz: [
+ {q: 'Was bedeutet ein Kapitalwert von null?', o: ['Die Investition bringt keinen Rückfluss', 'Die Investition verzinst sich genau zum Kalkulationszinssatz', 'Die Investition ist abzulehnen', 'Die Amortisationszeit beträgt null'], a: 1, w: 'Bei KW = 0 entspricht der Kalkulationszinssatz dem internen Zinsfuß.'},
+ {q: 'Wie hängen Wiedergewinnungsfaktor und Rentenbarwertfaktor zusammen?', o: ['Sie sind identisch', 'Der WGF ist der Kehrwert des RBF', 'Der WGF ist doppelt so groß', 'Sie haben keinen Zusammenhang'], a: 1, w: 'RBF bei 10 %, 3 Jahre: 2,486852; WGF: 1 / 2,486852 = 0,402115.'},
+ {q: 'Warum werden in der Kapitalwertmethode keine kalkulatorischen Abschreibungen angesetzt?', o: ['Weil sie steuerlich nicht zulässig sind', 'Weil die Anschaffung bereits als Auszahlung in t₀ erfasst ist; sonst würde sie doppelt zählen', 'Weil die Nutzungsdauer unbekannt ist', 'Weil Abschreibungen immer null sind'], a: 1, w: 'Die Methode rechnet mit Zahlungen. Die Verzinsung des gebundenen Kapitals erfolgt über die Abzinsung.'}
+]});
+
+/* ---------- Karteikarten, Abschluss ---------- */
+P.push({id: 'cards', group: 'Abschluss', title: 'Karteikarten', kind: 'cards'});
+P.push({id: 'end', group: 'Abschluss', title: 'Kernaussagen und Ergebnis', kind: 'end'});
+
+/* ---------- Zustand ---------- */
+const KEY = 'ic-we1-lerntool-v1';
+let S = {page: 0, q: {}, c: {}, v: {}};
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+const allQ = [], allC = [];
+P.forEach(p => { (p.quiz || []).forEach((q, i) => allQ.push(p.id + '-q' + i)); (p.calc || []).forEach((c, i) => allC.push(p.id + '-c' + i)); });
+
+const nav = document.getElementById('nav');
+const main = document.getElementById('main');
+
+function updateHead() {
+  const qOk = allQ.filter(k => S.q[k] && S.q[k].ok).length;
+  const qDone = allQ.filter(k => S.q[k]).length;
+  const cOk = allC.filter(k => S.c[k] && S.c[k].ok).length;
+  document.getElementById('score').textContent = `${qOk} / ${allQ.length} Fragen richtig · ${cOk} / ${allC.length} Rechnungen gelöst`;
+  const visited = P.filter(p => S.v[p.id]).length;
+  document.getElementById('barFill').style.width = Math.round(visited / P.length * 100) + '%';
+  return {qOk, qDone, cOk};
+}
+
+function renderNav() {
+  let g = '', h = '';
+  P.forEach((p, i) => {
+    if (p.group !== g) { g = p.group; h += `<div class="navgroup">${g}</div>`; }
+    h += `<button class="navitem${S.v[p.id] ? ' done' : ''}${i === S.page ? ' cur' : ''}" data-go="${i}" type="button"><span class="dot"></span><span>${p.title}</span></button>`;
+  });
+  nav.innerHTML = h;
+}
+
+function mobSelect() {
+  return `<div class="mob"><label for="mobsel" class="src">Station wählen</label><select id="mobsel">${P.map((p, i) => `<option value="${i}"${i === S.page ? ' selected' : ''}>${i}. ${p.title}</option>`).join('')}</select></div>`;
+}
+
+function pager(i) {
+  const prev = i > 0 ? `<button class="btn" data-go="${i - 1}" type="button">← ${P[i - 1].title}</button>` : '<span></span>';
+  const next = i < P.length - 1 ? `<button class="btn solid" data-go="${i + 1}" type="button">${P[i + 1].title} →</button>` : '';
+  return `<div class="pager">${prev}${next}</div>`;
+}
+
+function quizHTML(p) {
+  return (p.quiz || []).map((q, i) => {
+    const k = p.id + '-q' + i, st = S.q[k];
+    const opts = q.o.map((o, j) => {
+      let cls = '';
+      if (st) { if (j === q.a) cls = ' ok'; else if (j === st.pick) cls = ' no'; }
+      return `<button class="opt${cls}" data-q="${k}" data-j="${j}" type="button"${st ? ' disabled' : ''}>${o}</button>`;
+    }).join('');
+    const fb = st ? `<div class="fb ${st.ok ? 'ok' : 'no'}"><b>${st.ok ? 'Richtig.' : 'Nicht richtig.'}</b> ${q.w}</div>` : '';
+    return `<div class="q"><p class="qt">Frage ${i + 1}: ${q.q}</p>${opts}${fb}</div>`;
+  }).join('');
+}
+
+function calcHTML(p) {
+  return (p.calc || []).map((c, i) => {
+    const k = p.id + '-c' + i, st = S.c[k] || {};
+    const vals = st.vals || [], res = st.res || [];
+    const flds = c.f.map((f, j) => {
+      const r = res[j];
+      const cls = r === true ? 'ok' : r === false ? 'no' : '';
+      return `<div class="fld"><label for="${k}-${j}">${f[0]}</label><input id="${k}-${j}" inputmode="decimal" autocomplete="off" class="${cls}" value="${vals[j] != null ? String(vals[j]).replace(/"/g, '') : ''}"><span class="mark ${cls}">${r === true ? '✓' : r === false ? '✗' : ''}</span></div>`;
+    }).join('');
+    return `<div class="calc"><div class="hd">${c.t}</div><div class="bd">${c.d}${flds}
+      <div class="acts"><button class="btn solid" data-check="${k}" type="button">Prüfen</button><button class="btn" data-sol="${k}" type="button">${st.show ? 'Lösungsweg ausblenden' : 'Lösungsweg anzeigen'}</button></div>
+      ${st.res ? `<div class="fb ${st.ok ? 'ok' : 'no'}">${st.ok ? '<b>Alle Werte stimmen.</b>' : '<b>Noch nicht alle Werte stimmen.</b> Prüfen Sie die markierten Felder. Tipp: Tausenderpunkte und Komma sind erlaubt, z. B. 12.000 oder 3,85.'}</div>` : ''}
+      ${st.show ? `<div class="steps"><b>Lösungsweg</b>${c.s}</div>` : ''}</div></div>`;
+  }).join('');
+}
+
+function parseNum(s) {
+  s = String(s).trim().replace(/[€%\s]/g, '');
+  if (!s) return NaN;
+  if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.');
+  else if (/^-?\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');
+  return parseFloat(s);
+}
+
+const SCHED = [
+ ['18:00', 'Online-Start im Plenum (15 Min.)', 'Begrüßung, Ziel des Abends, Link zum Lerntool, kurze Bedienung. Die Gruppen 1 bis 4 nennen in je einem Satz die Kernaussage ihres Buchthemas.'],
+ ['18:15', 'Selbststudium Block A: Stationen 1 bis 6 (55 Min.)', 'Grundlagen und Buchteil Müller/David. Einzelarbeit im Tool; die Vortragenden bleiben im Hauptraum für Fragen erreichbar.'],
+ ['19:10', 'Plenum: Rückfragen zum Buchteil (15 Min.)', 'Fragen, bei denen viele unsicher waren, werden besprochen. Jede Gruppe ergänzt ihr Thema mit einem Praxisbeispiel.'],
+ ['19:25', 'Pause (10 Min.)', ''],
+ ['19:35', 'Selbststudium Block B: Stationen 7 bis 12 (60 Min.)', 'Statische Verfahren mit den Rechenaufgaben K1 bis A2. Wer fertig ist, vergleicht die Ergebnisse in Lektion 12. Ab 20:05 offene Sprechstunde im Breakout-Raum „Rechenfragen“.'],
+ ['20:35', 'Breakout in Vierergruppen (15 Min.)', 'Leitfrage aus Lektion 12: Welche Maschine würden Sie dem Gremium empfehlen, und mit welcher Begründung? Ergebnis in einem Satz in den Chat.'],
+ ['20:50', 'Selbststudium Block C: Stationen 13 und 14 (25 Min.)', 'Finanzmathematik und dynamische Verfahren als Vorbereitung auf den Samstag. Karteikarten zur Selbstkontrolle.'],
+ ['21:15', 'Abschluss im Plenum (15 Min.)', 'Jede Person nennt ihren Punktestand aus der Abschlussseite und eine offene Frage. Ausblick auf den Samstag: Kapitalwert vertieft, interner Zinsfuß, Annuität, DCF, Sensitivitätsanalyse.']
+];
+
+function startHTML() {
+  const groups = [];
+  P.forEach((p, i) => { if (i > 0 && p.kind !== 'cards' && p.kind !== 'end') groups.push(`<li class="${p.group.startsWith('Buch') ? 'g' : ''}">${p.title}</li>`); });
+  return `<span class="tag">Remote-Freitag · Wochenende 2 · 18:00 bis 21:30</span>
+  <div class="hero"><div>
+   <h1>Wiederholung der Inhalte von Wochenende 1</h1>
+   <p class="lead">Das Lerntool führt durch 14 Stationen: Grundlagen des Investitionscontrollings, die vier Buchthemen aus der Gruppenarbeit, die statischen Verfahren mit Rechenaufgaben, die Finanzmathematik und einen ersten Überblick über die dynamischen Verfahren.</p>
+   <p>Jede Station enthält den Kernstoff, aufklappbare Begriffserklärungen und Kontrollfragen mit Begründung. Die Rechenaufgaben prüfen Ihre Eingaben sofort und zeigen auf Wunsch den vollständigen Lösungsweg. Der Fortschritt bleibt in diesem Browser gespeichert. Mit „Zurücksetzen“ in der Kopfzeile beginnen Sie jederzeit von vorne.</p>
+   <div class="acts"><button class="btn solid" data-go="1" type="button">Mit Station 1 beginnen →</button></div>
+  </div>
+  <div class="route" aria-label="Stationen"><ol>${groups.join('')}</ol><p class="src" style="margin:10px 0 0">Rote Punkte: Buchteil Müller/David (Gruppen 1 bis 4)</p></div></div>
+  <h2>Ablauf des Abends</h2>
+  <ul class="sched">${SCHED.map(s => `<li><time>${s[0]}</time><div><b>${s[1]}</b>${s[2]}</div></li>`).join('')}</ul>
+  <p class="src">Quellen: Skriptum Investitionscontrolling (2021), Einfache Beispiele Statische Investitionsrechnung, Grundlagen Finanzmathematik.xlsx, Example_NPV_IRR.xlsx, Müller, D. (2019): Investitionsrechnung und Investitionscontrolling, Kap. 2. Die Zahlen der Aufgaben K1 bis D1 wurden für dieses Tool erstellt.</p>`;
+}
+
+let cardFilter = 'Alle';
+function cardsHTML() {
+  const list = [];
+  P.forEach(p => { const re = /<details class="term"><summary>(.*?)<\/summary><div>(.*?)<\/div><\/details>/g; let m; while ((m = re.exec(p.html || ''))) list.push({g: p.group, t: m[1], d: m[2]}); });
+  const gs = ['Alle', ...new Set(list.map(x => x.g))];
+  const shown = list.filter(x => cardFilter === 'Alle' || x.g === cardFilter);
+  return `<span class="tag">Selbstkontrolle</span><h1>Karteikarten</h1>
+  <p class="lead">Erklären Sie den Begriff zuerst in eigenen Worten. Ein Klick auf die Karte zeigt die Erklärung aus dem Lerntool.</p>
+  <div class="filters">${gs.map(g => `<button class="btn${g === cardFilter ? ' on' : ''}" data-cf="${g}" type="button">${g}</button>`).join('')}</div>
+  <div class="cards">${shown.map((x, i) => `<button class="fc" data-fc="${i}" type="button"><b>${x.t}</b><small>${x.g} · zum Aufdecken klicken</small><span class="def" hidden>${x.d}</span></button>`).join('')}</div>`;
+}
+
+function endHTML() {
+  const r = updateHead();
+  const pct = allQ.length ? Math.round(r.qOk / allQ.length * 100) : 0;
+  return `<span class="tag">Abschluss</span><h1>Kernaussagen und Ihr Ergebnis</h1>
+  <div class="grid2"><div class="box"><div class="result">${r.qOk} / ${allQ.length}</div><p>Kontrollfragen richtig beantwortet (${pct} %), ${r.qDone} von ${allQ.length} bearbeitet</p></div>
+  <div class="box"><div class="result">${r.cOk} / ${allC.length}</div><p>Rechenaufgaben vollständig gelöst</p></div></div>
+  <h2>Was Sie mitnehmen</h2>
+  <ol>
+   <li>Investitionscontrolling begleitet eine Investition von der Anregung bis zur Nachkontrolle. Die Rechenverfahren sind ein Werkzeug darin.</li>
+   <li>Nach Weber sichert das Controlling die Rationalität der Führung. Je nach Könnens- und Wollensdefizit übernimmt es Entlastungs-, Ergänzungs- oder Begrenzungsaufgaben.</li>
+   <li>Typische Schwachstellen und Strukturdefekte sind Rationalitätsengpässe. Bewertungsmodelle werden vor, während und nach der Anwendung geprüft (Input-, Prozess-, Outputrationalität).</li>
+   <li>Nach Ashby kann nur Varietät Varietät kompensieren. Auf Unsicherheit reagiert man mit Ignoranz, Reduktion oder Akzeptanz; nicht jedes Unwissen ist reduzierbar.</li>
+   <li>Risiken werden identifiziert, bewertet und vermieden, gestreut, vermindert, überwälzt, kompensiert oder bewusst selbst getragen. Ein Modell muss problem- und nutzeradäquat sein.</li>
+   <li>Kosten-, Gewinn-, Rentabilitäts- und Amortisationsrechnung beantworten verschiedene Fragen und können sich widersprechen. Alle vernachlässigen den Zeitwert des Geldes.</li>
+   <li>Kalkulatorische Zinsen rechnen mit (AK + RW) / 2. In der Rentabilitätsrechnung werden sie nicht abgezogen.</li>
+   <li>Auf- und Abzinsen machen Zahlungen verschiedener Zeitpunkte vergleichbar. Darauf bauen Kapitalwert, interner Zinsfuß und Annuität auf.</li>
+  </ol>
+  <p>Notieren Sie Ihren Punktestand und eine offene Frage für die Abschlussrunde um 21:15.</p>`;
+}
+
+function render() {
+  const i = Math.max(0, Math.min(P.length - 1, S.page | 0));
+  S.page = i;
+  const p = P[i];
+  S.v[p.id] = true;
+  let body;
+  if (p.kind === 'start') body = startHTML();
+  else if (p.kind === 'cards') body = cardsHTML();
+  else if (p.kind === 'end') body = endHTML();
+  else body = p.html.replace('<div id="calc"></div>', calcHTML(p)).replace('<div id="quiz"></div>', (p.quiz ? '<h2>Kontrollfragen</h2>' : '') + quizHTML(p));
+  main.innerHTML = mobSelect() + body + pager(i);
+  renderNav();
+  updateHead();
+  save();
+}
+
+function go(i) { S.page = i; render(); try { window.scrollTo({top: 0}); } catch (e) {} }
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('button');
+  if (!t) return;
+  if (t.dataset.go != null) { go(+t.dataset.go); return; }
+  if (t.dataset.q) {
+    const [pid] = t.dataset.q.split('-q');
+    const p = P.find(x => x.id === pid), qi = +t.dataset.q.split('-q')[1], q = p.quiz[qi];
+    const j = +t.dataset.j;
+    S.q[t.dataset.q] = {pick: j, ok: j === q.a};
+    render(); return;
+  }
+  if (t.dataset.check) {
+    const k = t.dataset.check, [pid, ci] = k.split('-c'), c = P.find(x => x.id === pid).calc[+ci];
+    const vals = c.f.map((f, j) => document.getElementById(`${k}-${j}`).value);
+    const res = c.f.map((f, j) => { const v = parseNum(vals[j]); return !isNaN(v) && Math.abs(v - f[1]) <= f[2]; });
+    const prev = S.c[k] || {};
+    S.c[k] = {vals, res, ok: res.every(Boolean), show: prev.show};
+    render(); return;
+  }
+  if (t.dataset.sol) {
+    const k = t.dataset.sol, [pid, ci] = k.split('-c'), c = P.find(x => x.id === pid).calc[+ci];
+    const prev = S.c[k] || {};
+    const vals = c.f.map((f, j) => document.getElementById(`${k}-${j}`).value);
+    S.c[k] = Object.assign({}, prev, {vals, show: !prev.show});
+    render(); return;
+  }
+  if (t.dataset.cf) { cardFilter = t.dataset.cf; render(); return; }
+  if (t.dataset.fc != null) {
+    const d = t.querySelector('.def'), open = t.classList.toggle('open');
+    const b = t.querySelector('b'), sm = t.querySelector('small');
+    if (open) { t.dataset.term = b.innerHTML; b.innerHTML = t.dataset.term; sm.innerHTML = d.innerHTML; }
+    else { sm.textContent = 'zum Aufdecken klicken'; }
+    return;
+  }
+  if (t.id === 'resetBtn') { askReset(); return; }
+  if (t.dataset.reset === 'yes') { S = {page: 0, q: {}, c: {}, v: {}}; cardFilter = 'Alle'; closeReset(); render(); return; }
+  if (t.dataset.reset === 'no') { closeReset(); return; }
+});
+
+document.addEventListener('change', e => { if (e.target.id === 'mobsel') go(+e.target.value); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.matches('.fld input')) { const btn = e.target.closest('.bd').querySelector('[data-check]'); if (btn) btn.click(); }
+});
+
+let confirmEl = null;
+function askReset() {
+  if (confirmEl) return;
+  confirmEl = document.createElement('div');
+  confirmEl.className = 'confirm';
+  confirmEl.innerHTML = '<div role="dialog" aria-modal="true" aria-label="Zurücksetzen bestätigen"><p style="margin-top:0"><b>Lerntool zurücksetzen?</b><br>Alle Antworten, Eingaben und der Fortschritt in diesem Browser werden gelöscht.</p><div class="acts"><button class="btn solid" data-reset="yes" type="button">Ja, zurücksetzen</button><button class="btn" data-reset="no" type="button">Abbrechen</button></div></div>';
+  document.body.appendChild(confirmEl);
+}
+function closeReset() { if (confirmEl) { confirmEl.remove(); confirmEl = null; } }
+
+window.__P = P; window.__render = render; window.__go = go; window.__parse = parseNum;
+render();
+}
+</script>
